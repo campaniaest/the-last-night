@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>The Last Night</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Oswald;font-weight:200 700;font-display:swap;src:url(oswald.woff2) format('woff2')}
+:root{color-scheme:dark;--red:#c3141d;--ink:#efe6d2;--gold:#f2c14e;--line:rgba(239,230,210,.18)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:#05060a radial-gradient(120vw 70vh at 78% -12%,#3a0a0c 0,rgba(5,6,10,0) 62%) no-repeat;color:var(--ink);font:18px/1.5 Oswald,Impact,"Arial Narrow",sans-serif}
+main{max-width:760px;margin:0 auto;padding:76px 24px 56px}
+h1{margin:0 0 28px;line-height:0}
+h1 img{width:100%;height:auto}
+p{margin:0}
+.giu{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.btn{display:inline-block;font-weight:700;font-size:24px;line-height:1.2;color:#fff;background:var(--red);border-radius:10px;padding:16px 38px;text-decoration:none;box-shadow:0 6px 0 #5c0207,0 10px 30px rgba(200,0,0,.3);transition:transform .1s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #5c0207}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#num{color:var(--gold);font-size:22px;font-weight:500;line-height:1.3}
+#info{font-size:16px;opacity:.75}
+ol{margin:36px 0 0;padding:0 0 0 1.3em;display:grid;gap:8px;max-width:58ch}
+ol::marker,li::marker{color:var(--gold)}
+section{margin:36px 0 0;border-top:1px solid var(--line);padding:22px 0 0;display:grid;gap:12px;max-width:62ch;font-size:17px}
+h2{margin:0;font-size:20px;font-weight:500;color:var(--gold)}
+#impronta{margin:28px 0 0;font-size:16px}
+summary{cursor:pointer;width:fit-content}
+code{display:block;margin:8px 0 0;font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+#lingua{position:absolute;top:18px;right:24px;display:flex;gap:6px}
+#lingua button{font:500 16px Oswald,sans-serif;color:var(--ink);background:rgba(255,255,255,.06);border:2px solid transparent;border-radius:8px;min-width:48px;min-height:44px;cursor:pointer}
+#lingua button[aria-pressed=true]{border-color:var(--red);background:rgba(195,20,29,.2)}
+[hidden]{display:none!important}
+html[lang=it] [lang=en]:not(button),html[lang=en] [lang=it]:not(button){display:none}
+@media(max-width:560px){main{padding:80px 18px 40px}.btn{width:100%;text-align:center;padding:16px 12px}#lingua{right:18px}}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+<div id="lingua" role="group" aria-label="Lingua / Language"><button data-l="it" lang="it" aria-label="Italiano">IT</button><button data-l="en" lang="en" aria-label="English">EN</button></div>
+<main>
+  <h1><img src="logo.webp" width="1600" height="268" alt="The Last Night"></h1>
+  <p lang="it">Il download arriva qui tra poco.</p>
+  <p lang="en">The download will be here soon.</p>
+</main>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, V = null, D = {}, q = /[?&]l=(it|en)\b/.exec(location.search);
+  var lingua = q ? q[1] : /^it\b/i.test(navigator.language || '') ? 'it' : 'en';
+  function mostra() {
+    var it = lingua === 'it'; document.documentElement.lang = lingua;
+    document.querySelectorAll('#lingua button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === lingua); });
+  }
+  $('lingua').onclick = function (e) { var l = e.target.dataset.l; if (l) { lingua = l; mostra(); } };
+  mostra();
+})();
+</script>
+</body>
+</html>
