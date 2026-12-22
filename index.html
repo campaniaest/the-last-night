@@ -42,8 +42,23 @@ html[lang=it] [lang=en]:not(button),html[lang=en] [lang=it]:not(button){display:
 <div id="lingua" role="group" aria-label="Lingua / Language"><button data-l="it" lang="it" aria-label="Italiano">IT</button><button data-l="en" lang="en" aria-label="English">EN</button></div>
 <main>
   <h1><img src="logo.webp" width="1600" height="268" alt="The Last Night"></h1>
-  <p lang="it">Il download arriva qui tra poco.</p>
-  <p lang="en">The download will be here soon.</p>
+  <div class="giu">
+    <a class="btn" id="scarica" href="TheLastNight.exe" download><span lang="it">Scarica per Windows</span><span lang="en">Download for Windows</span></a>
+    <div><p id="num" hidden></p><p id="info">TheLastNight.exe</p></div>
+  </div>
+  <ol>
+    <li><span lang="it">Scarica <b>TheLastNight.exe</b>.</span><span lang="en">Download <b>TheLastNight.exe</b>.</span></li>
+    <li><span lang="it">Se hai già il gioco, chiudilo.</span><span lang="en">If you already have the game, close it.</span></li>
+    <li><span lang="it">Apri il file nuovo. Record, livello e impostazioni restano. Il file vecchio si può cancellare.</span><span lang="en">Open the new file. Your records, level and settings stay. You can delete the old file.</span></li>
+  </ol>
+  <section>
+    <h2><span lang="it">Se Windows ti avvisa</span><span lang="en">If Windows warns you</span></h2>
+    <p lang="it">Il gioco non ha una firma digitale, quindi può comparire «PC protetto da Windows». Vuol dire che Windows non conosce ancora il file, non che ha trovato un virus.</p>
+    <p lang="en">The game has no digital signature, so you may see “Windows protected your PC”. It means Windows doesn't know the file yet, not that it found a virus.</p>
+    <p lang="it">Se invece l'antivirus dice di aver trovato un virus, non aprire il file e avvisa chi ti ha dato il gioco.</p>
+    <p lang="en">If your antivirus says it found a virus, don't open the file, and tell whoever gave you the game.</p>
+  </section>
+  <details id="impronta" hidden><summary><span lang="it">Impronta SHA-256 del file</span><span lang="en">SHA-256 of the file</span></summary><code></code></details>
 </main>
 <script>
 (function () {
@@ -52,8 +67,19 @@ html[lang=it] [lang=en]:not(button),html[lang=en] [lang=it]:not(button){display:
   function mostra() {
     var it = lingua === 'it'; document.documentElement.lang = lingua;
     document.querySelectorAll('#lingua button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === lingua); });
+    $('num').hidden = !V; $('num').textContent = V ? (it ? 'Versione ' : 'Version ') + V : '';
+    var p = ['TheLastNight.exe'];
+    if (D.dimensione > 0) p.push((D.dimensione / 1e6).toLocaleString(lingua, { maximumFractionDigits: 0 }) + ' MB');
+    if (/^\d{4}-\d\d-\d\d$/.test(D.data)) p.push(new Date(D.data + 'T12:00:00').toLocaleDateString(it ? 'it-IT' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }));
+    $('info').textContent = p.join(', ');
+    var h = /^[0-9a-f]{64}$/.test(D.sha256); $('impronta').hidden = !h; if (h) document.querySelector('#impronta code').textContent = D.sha256;
+    if (/^https:\/\//.test(D.exe)) $('scarica').href = D.exe;
   }
   $('lingua').onclick = function (e) { var l = e.target.dataset.l; if (l) { lingua = l; mostra(); } };
+  // senza questi due file la pagina funziona lo stesso: mancano solo numero, dimensione e impronta
+  function leggi(f, fai) { if (window.fetch) fetch(f, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (x) { if (x) { fai(x); mostra(); } }).catch(function () {}); }
+  leggi('versione.json', function (x) { if (/^\d+(\.\d+){0,2}$/.test(x.versione)) V = x.versione; });
+  leggi('dati.json', function (x) { D = x; });
   mostra();
 })();
 </script>
