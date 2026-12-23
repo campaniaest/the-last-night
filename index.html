@@ -5,83 +5,355 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#05060a">
 <title>The Last Night</title>
-<link rel="icon" href="data:,">
+<link rel="icon" href="luna.png">
+<link rel="preload" href="oswald.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* la scena 3D parte solo se il computer la regge: se no resta il logo fermo di sempre */
+(function (h) {
+  h.classList.add('js');
+  try { var c = document.createElement('canvas'); if (window.WebAssembly && c.getContext('webgl2')) h.classList.add('attesa', 'tre'); } catch (e) {}
+})(document.documentElement);
+</script>
 <style>
 @font-face{font-family:Oswald;font-weight:200 700;font-display:swap;src:url(oswald.woff2) format('woff2')}
-:root{color-scheme:dark;--red:#c3141d;--ink:#efe6d2;--gold:#f2c14e;--line:rgba(239,230,210,.18)}
+:root{color-scheme:dark;--notte:#05060a;--red:#c3141d;--ink:#efe6d2;--gold:#f2c14e;--line:rgba(239,230,210,.16);--lato:max(20px,5vw);--esci:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;background:#05060a radial-gradient(120vw 70vh at 78% -12%,#3a0a0c 0,rgba(5,6,10,0) 62%) no-repeat;color:var(--ink);font:18px/1.5 Oswald,Impact,"Arial Narrow",sans-serif}
-main{max-width:760px;margin:0 auto;padding:76px 24px 56px}
-h1{margin:0 0 28px;line-height:0}
-h1 img{width:100%;height:auto}
-p{margin:0}
-.giu{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
-.btn{display:inline-block;font-weight:700;font-size:24px;line-height:1.2;color:#fff;background:var(--red);border-radius:10px;padding:16px 38px;text-decoration:none;box-shadow:0 6px 0 #5c0207,0 10px 30px rgba(200,0,0,.3);transition:transform .1s}
-.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #5c0207}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-#num{color:var(--gold);font-size:22px;font-weight:500;line-height:1.3}
-#info{font-size:16px;opacity:.75}
-ol{margin:36px 0 0;padding:0 0 0 1.3em;display:grid;gap:8px;max-width:58ch}
-ol::marker,li::marker{color:var(--gold)}
-section{margin:36px 0 0;border-top:1px solid var(--line);padding:22px 0 0;display:grid;gap:12px;max-width:62ch;font-size:17px}
-h2{margin:0;font-size:20px;font-weight:500;color:var(--gold)}
-#impronta{margin:28px 0 0;font-size:16px}
-summary{cursor:pointer;width:fit-content}
-code{display:block;margin:8px 0 0;font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
-#lingua{position:absolute;top:18px;right:24px;display:flex;gap:6px}
-#lingua button{font:500 16px Oswald,sans-serif;color:var(--ink);background:rgba(255,255,255,.06);border:2px solid transparent;border-radius:8px;min-width:48px;min-height:44px;cursor:pointer}
-#lingua button[aria-pressed=true]{border-color:var(--red);background:rgba(195,20,29,.2)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--notte);color:var(--ink);font:400 18px/1.55 Oswald,Impact,"Arial Narrow",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+img{max-width:100%;display:block}
+h2{font-size:clamp(38px,5.2vw,68px);line-height:1.04;font-weight:600;text-wrap:balance}
+h3{font-size:22px;line-height:1.25;font-weight:500}
+p{text-wrap:pretty}
+a{color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
 [hidden]{display:none!important}
 html[lang=it] [lang=en]:not(button),html[lang=en] [lang=it]:not(button){display:none}
-@media(max-width:560px){main{padding:80px 18px 40px}.btn{width:100%;text-align:center;padding:16px 12px}#lingua{right:18px}}
-@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+#scena{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;display:block;opacity:0;transition:opacity .5s}
+.tre:not(.attesa) #scena{opacity:1}
+main,footer{position:relative}main{transition:opacity .22s}.tre.salto #scena,.salto main{opacity:0;transition-duration:.2s}section:focus{outline:none}
+section{position:relative}
+
+/* bottone rosso, con la luce che ci passa sopra */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.6em;overflow:hidden;font-weight:700;font-size:24px;line-height:1.2;color:#fff;background:linear-gradient(#d61a24,#ab0f17);border-radius:10px;padding:17px 38px;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 6px 0 #5c0207,0 14px 44px rgba(214,20,20,.38);transition:transform .25s var(--esci),box-shadow .25s var(--esci),filter .25s}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 38%,rgba(255,236,214,.42) 50%,transparent 62%);transform:translateX(-110%)}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 9px 0 #5c0207,0 20px 60px rgba(226,30,20,.6)}
+.btn:hover::after{transform:translateX(110%);transition:transform .8s var(--esci)}
+.btn:active{transform:translateY(4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2px 0 #5c0207;transition-duration:.06s}
+.btn svg{width:.95em;height:.95em;flex:none}
+.btn:hover svg .giu{animation:giu .7s var(--esci) infinite}
+@keyframes giu{0%{transform:translateY(-5px);opacity:0}45%{opacity:1}100%{transform:translateY(3px);opacity:1}}
+
+/* barra in alto */
+#barra{position:fixed;z-index:5;inset:0 0 auto;display:flex;align-items:center;gap:26px;padding:14px var(--lato)}
+#barra::before{content:"";position:absolute;inset:0 0 -20px;z-index:-1;background:linear-gradient(rgba(5,6,10,.97) 58%,rgba(5,6,10,0));opacity:0;transition:opacity .4s;pointer-events:none}
+#barra.piena::before{opacity:1}
+#casa{display:flex;align-items:center;gap:10px;font-weight:600;font-size:20px;text-decoration:none;opacity:0;transform:translateY(-8px);transition:opacity .4s,transform .5s var(--esci);pointer-events:none}
+#casa img{width:34px;height:34px}
+.piena #casa{opacity:1;transform:none;pointer-events:auto}
+#barra nav{display:flex;gap:4px;margin-left:auto}
+#barra nav a{position:relative;padding:10px 14px;text-decoration:none;font-size:17px;opacity:.82;transition:opacity .2s}
+#barra nav a::after{content:"";position:absolute;left:14px;right:14px;bottom:7px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--esci)}
+#barra nav a:hover,#barra nav a.qui{opacity:1}#barra nav a:hover::after,#barra nav a.qui::after{transform:none}
+#lingua{display:flex;gap:4px;margin-right:134px}.sposta{transform:translateX(134px);transition:transform .5s var(--esci)}.piena .sposta{transform:none}
+#lingua button{font-weight:500;font-size:15px;background:none;border:0;border-bottom:2px solid transparent;min-width:44px;min-height:44px;opacity:.65;transition:opacity .2s,border-color .2s}
+#lingua button:hover{opacity:1}#lingua button[aria-pressed=true]{opacity:1;border-color:var(--red)}
+#suono{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;margin-right:-12px;background:none;border:1px solid var(--line);border-radius:22px;font-size:16px;opacity:.85}#suono:hover,#suono[aria-pressed=true]{opacity:1}#suono[aria-pressed=true]{border-color:var(--red)}
+#suono svg{width:22px;height:22px}#suono .si{display:none}#suono[aria-pressed=true] .si{display:inline;animation:onda 1.6s ease-in-out infinite}#suono[aria-pressed=true] .si+.si{animation-delay:.25s}#suono[aria-pressed=true] .no{display:none}
+@keyframes onda{50%{opacity:.35}}#suono.invita{animation:invita 2.6s ease-out 7s infinite}@keyframes invita{0%{box-shadow:0 0 0 0 rgba(239,60,40,.55)}60%,100%{box-shadow:0 0 0 12px rgba(239,60,40,0)}}
+html:not(.tre) #suono{display:none}
+#presto{position:absolute;right:var(--lato);font-size:17px;padding:9px 20px 10px;border-radius:8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 3px 0 #5c0207;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .4s,visibility .4s,transform .5s var(--esci),filter .25s}
+.piena #presto{opacity:1;visibility:visible;transform:none}
+
+/* apertura */
+#inizio{height:230vh;height:230lvh}
+#inizio .fermo{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 var(--lato) clamp(26px,5vh,56px);text-align:center;overflow:hidden}
+#inizio h1{position:absolute;left:50%;top:41%;width:min(88vw,1180px,150vh);transform:translate(-50%,-50%);line-height:0;transition:opacity .4s}
+#inizio h1 img{width:100%;height:auto}
+.attesa #inizio h1,.tre #inizio h1{opacity:0}
+#invito{display:grid;justify-items:center;gap:22px;max-width:760px;will-change:transform,opacity}
+#invito>p{font-size:clamp(18px,1.55vw,23px);line-height:1.45;font-weight:300;max-width:38em;text-shadow:0 2px 18px #000,0 0 4px #000}
+.scarica{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px 26px;text-align:left}
+.num[hidden]{display:block!important;visibility:hidden}.num:empty::before{content:"\00a0"}.num{color:var(--gold);font-size:21px;font-weight:500;line-height:1.3}
+.info{font-size:16px;opacity:.78;line-height:1.35}
+.js #invito>*{animation:sale 1.1s var(--esci) both .25s}.js #invito>:nth-child(2){animation-delay:.4s}
+@keyframes sale{from{opacity:0;transform:translateY(26px)}}
+#carica{position:absolute;left:0;right:0;bottom:0;height:3px;opacity:0;transition:opacity .5s}
+.attesa #carica{opacity:1}
+#carica i{display:block;height:100%;background:linear-gradient(90deg,transparent,var(--red) 40%,#ff6a4d);transform-origin:left;transform:scaleX(.02);transition:transform .3s}
+
+/* il boss: tre momenti sopra la stessa scena */
+#boss{height:360vh;height:360lvh}
+#boss .fermo{position:sticky;top:0;height:100vh;height:100svh;padding:0 var(--lato);overflow:hidden}
+.momento{position:absolute;left:var(--lato);top:50%;width:min(38vw,470px);display:grid;gap:18px;transform:translateY(-50%);opacity:0;will-change:transform,opacity;text-shadow:0 2px 22px #000}
+.momento p{font-weight:300;font-size:20px;color:#e3dac7}
+.momento h3{font-size:clamp(32px,3.8vw,52px);line-height:1.06;font-weight:600}
+html:not(.tre) #boss,html:not(.tre) #boss .fermo{height:auto}
+html:not(.tre) #boss .fermo{position:static;padding-block:90px;display:grid;gap:44px}
+html:not(.tre) .momento{position:static;opacity:1;transform:none;width:auto;max-width:36em}
+
+/* armi */
+#armi{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto minmax(170px,1fr) auto auto;gap:clamp(6px,1.9vh,14px);padding:clamp(78px,14vh,110px) var(--lato) clamp(18px,7vh,60px)}
+#armi header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 40px}
+#armi header p{max-width:30em;font-weight:300}
+#palco{position:relative;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+#palco:active{cursor:grabbing}
+#scheda{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:18px 36px;align-items:end;border-top:1px solid var(--line);padding-top:clamp(10px,2.6vh,22px)}
+#scheda b{display:block;font-weight:600;font-size:clamp(28px,min(4vw,7vh),54px);line-height:1.05}
+#scheda dt{font-size:16px;opacity:.7}#scheda dd{font-size:clamp(24px,2.5vw,36px);font-weight:500;line-height:1.15;font-variant-numeric:tabular-nums}
+#scheda dl{display:contents}
+#scheda dd{color:var(--gold)}
+#scheda .cambia{animation:cambia .55s var(--esci)}
+@keyframes cambia{from{opacity:0;transform:translateY(14px)}}
+#scelta{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--lato)*-1);padding:8px var(--lato)}
+#scelta::-webkit-scrollbar{display:none}
+#scelta button{position:relative;flex:1 0 auto;min-height:52px;padding:8px 18px;background:rgba(239,230,210,.05);border:0;border-radius:8px;font-size:17px;white-space:nowrap;transition:background .25s,color .25s}
+#scelta button:hover{background:rgba(239,230,210,.12)}
+#scelta button[aria-pressed=true]{background:var(--red);color:#fff}
+html:not(.tre) #armi{min-height:0;grid-template-rows:auto auto auto}html:not(.tre) #palco{display:none}
+
+/* mappe */
+#mappe{background:linear-gradient(transparent,var(--notte) 16vh,var(--notte) calc(100% - 16vh),transparent);padding:16vh 0 18vh;overflow:hidden}
+#mappe header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 40px;padding:0 var(--lato);margin-bottom:34px}
+#mappe header p{max-width:34em;font-weight:300}
+.frecce{display:flex;gap:8px}
+.frecce button{width:54px;height:54px;border-radius:50%;border:1px solid var(--line);background:rgba(239,230,210,.05);display:grid;place-items:center;transition:background .25s,transform .3s var(--esci),opacity .25s}
+.frecce button:hover{background:var(--red);transform:scale(1.07)}.frecce button:disabled{opacity:.3;pointer-events:none}
+.frecce svg{width:22px;height:22px}
+#rullo{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 var(--lato);scroll-padding:0 var(--lato);overscroll-behavior-x:contain;cursor:grab}
+#rullo::-webkit-scrollbar{display:none}
+.con3d{font-style:normal}html:not(.tre) .con3d{display:none}
+#rullo figure{position:relative;flex:0 0 max(min(80vw,480px),min(80vw,1080px,calc((100vh - 270px)*1.7778)));scroll-snap-align:center;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0c0d13;transform:translateZ(0)}
+#rullo img{position:absolute;inset:0;left:-7%;width:114%;max-width:none;height:100%;object-fit:cover;will-change:transform;opacity:0;transition:opacity .7s}#rullo img.si{opacity:1}#rullo.preso{scroll-snap-type:none;cursor:grabbing;user-select:none;-webkit-user-select:none}
+#rullo figure::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(3,3,6,.88),rgba(3,3,6,.35) 28%,transparent 52%)}
+#rullo figcaption{position:absolute;z-index:1;left:clamp(18px,3vw,40px);right:clamp(18px,3vw,40px);bottom:clamp(16px,2.6vw,34px);display:grid;gap:4px;will-change:transform,opacity}
+#rullo b{font-size:clamp(28px,3.8vw,54px);line-height:1.05;font-weight:600}
+#rullo figcaption>span{font-weight:300;font-size:clamp(16px,1.4vw,20px);line-height:1.4;max-width:36em}
+
+/* scaricare e installare */
+#installa{padding:16vh var(--lato) 0;min-height:150vh;min-height:150svh;display:flex;flex-direction:column}
+#installa .dentro{width:100%;max-width:1240px;margin:0 auto;display:grid;gap:48px}
+#installa .testa{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:26px 50px}
+.passi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.passi li{background:rgba(9,8,13,.88);border-radius:14px;padding:26px 26px 28px;display:grid;gap:12px;align-content:start;transition:transform .5s var(--esci),background .4s}
+.passi li:hover{transform:translateY(-6px);background:rgba(24,12,15,.85)}
+.passi svg{width:44px;height:44px;color:var(--gold)}
+.passi p{font-weight:300;font-size:18px}
+.avviso{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px 40px;background:rgba(9,8,13,.88);border-radius:14px;padding:28px 26px}
+.avviso div{display:grid;gap:12px;font-weight:300;max-width:62ch}
+.avviso h3{color:var(--gold)}
+#impronta{font-size:16px;margin-top:4px}summary{cursor:pointer;width:fit-content;padding:8px 0}
+code{display:block;margin:4px 0 0;font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+footer{margin-top:auto;padding:88vh 0 38px;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:18px 40px;font-weight:300;font-size:16px;text-shadow:0 1px 10px #000}
+footer>small{grid-column:1/-1;justify-self:center;text-align:center;font-size:13px;opacity:.6}footer>a:last-of-type{justify-self:end;text-decoration-thickness:1px;text-underline-offset:4px;padding:10px 0}footer>span{padding:10px 0}
+html:not(.tre):not(.attesa) #inizio{height:100vh;height:100svh}html:not(.tre) body{background:var(--notte) radial-gradient(120vw 900px at 50% -120px,#3a0a0c,rgba(5,6,10,0) 62%) no-repeat}html:not(.tre) footer{padding-top:70px}html:not(.tre) #installa{min-height:0}
+
+/* le cose che entrano mentre si scorre */
+.tre .entra{opacity:0;transform:translateY(38px);transition:opacity .9s var(--esci),transform 1.1s var(--esci);transition-delay:calc(var(--r,0)*90ms)}
+.tre .entra.vista{opacity:1;transform:none}
+.passi li.entra.vista:hover{transform:translateY(-6px);transition-duration:.4s;transition-delay:0s}
+
+@media(max-width:900px){
+  #barra nav,#suono span{display:none!important}#suono{margin-left:auto;padding:0 10px}html:not(.tre) #lingua{margin-left:auto}#barra{gap:14px;padding-block:10px}
+  #casa span{display:none}
+  .momento::before{content:"";position:absolute;z-index:-1;inset:-90px calc(var(--lato)*-1) -60vh;background:linear-gradient(transparent,rgba(4,5,9,.82) 130px,rgba(4,5,9,.94) 260px)}.momento{top:auto;bottom:7vh;transform:none;width:auto;right:var(--lato);gap:10px}.momento p{font-size:18px}
+  #scheda{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 18px}#scheda>div:first-child{grid-column:1/-1}
+  .passi,.avviso{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:900px) and (orientation:portrait){#rullo figure{flex-basis:min(86vw,calc((100vh - 290px)*.8));aspect-ratio:4/5}#rullo img{left:-12%;width:124%}}
+@media(max-width:560px){
+  body{font-size:17px}.btn{width:100%;padding-inline:14px}#presto{width:auto}
+  footer{grid-template-columns:1fr 1fr}footer .btn{grid-column:1/-1;grid-row:1}
+  .scarica{width:100%;text-align:center;flex-direction:column;gap:14px}#inizio h1{top:36%}#installa .testa .scarica{align-items:stretch}
+  #armi{padding-top:90px}#armi header{gap:8px}
+}
+@media(max-height:560px) and (min-width:561px){#invito{gap:12px}#invito>p{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.tre .entra{opacity:1;transform:none}#inizio{height:100svh}}
 </style>
 </head>
 <body>
-<div id="lingua" role="group" aria-label="Lingua / Language"><button data-l="it" lang="it" aria-label="Italiano">IT</button><button data-l="en" lang="en" aria-label="English">EN</button></div>
+<canvas id="scena" aria-hidden="true"></canvas>
+<header id="barra">
+  <a id="casa" href="#inizio"><img src="luna.png" width="68" height="68" alt=""><span>The Last Night</span></a>
+  <nav class="sposta" aria-label="The Last Night">
+    <a href="#boss" data-s="boss"><span lang="it">Il boss</span><span lang="en">The boss</span></a>
+    <a href="#armi" data-s="armi"><span lang="it">Armi</span><span lang="en">Weapons</span></a>
+    <a href="#mappe" data-s="mappe"><span lang="it">Mappe</span><span lang="en">Maps</span></a>
+    <a href="#installa" data-s="installa"><span lang="it">Come si installa</span><span lang="en">How to install</span></a>
+  </nav>
+  <button id="suono" class="sposta" aria-pressed="false" aria-label="Suoni / Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path class="si" d="M15.500 9a4.200 4.200 0 0 1 0 6"/><path class="si" d="M18.200 6.300a8 8 0 0 1 0 11.400"/><path class="no" d="M16 9.500l5 5m0-5-5 5"/></svg><span lang="it">Suoni</span><span lang="en">Sound</span></button>
+  <div id="lingua" class="sposta" role="group" aria-label="Lingua / Language"><button data-l="it" lang="it" aria-label="Italiano">IT</button><button data-l="en" lang="en" aria-label="English">EN</button></div>
+  <a class="btn" id="presto" data-scarica href="TheLastNight.exe" download><span lang="it">Scarica</span><span lang="en">Download</span></a>
+</header>
 <main>
-  <h1><img src="logo.webp" width="1600" height="268" alt="The Last Night"></h1>
-  <div class="giu">
-    <a class="btn" id="scarica" href="TheLastNight.exe" download><span lang="it">Scarica per Windows</span><span lang="en">Download for Windows</span></a>
-    <div><p id="num" hidden></p><p id="info">TheLastNight.exe</p></div>
-  </div>
-  <ol>
-    <li><span lang="it">Scarica <b>TheLastNight.exe</b>.</span><span lang="en">Download <b>TheLastNight.exe</b>.</span></li>
-    <li><span lang="it">Se hai già il gioco, chiudilo.</span><span lang="en">If you already have the game, close it.</span></li>
-    <li><span lang="it">Apri il file nuovo. Record, livello e impostazioni restano. Il file vecchio si può cancellare.</span><span lang="en">Open the new file. Your records, level and settings stay. You can delete the old file.</span></li>
-  </ol>
-  <section>
-    <h2><span lang="it">Se Windows ti avvisa</span><span lang="en">If Windows warns you</span></h2>
-    <p lang="it">Il gioco non ha una firma digitale, quindi può comparire «PC protetto da Windows». Vuol dire che Windows non conosce ancora il file, non che ha trovato un virus.</p>
-    <p lang="en">The game has no digital signature, so you may see “Windows protected your PC”. It means Windows doesn't know the file yet, not that it found a virus.</p>
-    <p lang="it">Se invece l'antivirus dice di aver trovato un virus, non aprire il file e avvisa chi ti ha dato il gioco.</p>
-    <p lang="en">If your antivirus says it found a virus, don't open the file, and tell whoever gave you the game.</p>
+  <section id="inizio">
+    <div class="fermo">
+      <h1><img src="logo.webp" width="1600" height="268" alt="The Last Night"></h1>
+      <div id="invito">
+        <p><span lang="it">Sparatutto in prima persona a ondate di zombie per PC. Da solo o in quattro: ripara le finestre, compra le armi e resisti il più a lungo possibile.</span><span lang="en">A first-person zombie wave shooter for PC. Alone or in a team of four: board up the windows, buy weapons and hold out as long as you can.</span></p>
+        <div class="scarica">
+          <a class="btn" id="scarica" data-scarica href="TheLastNight.exe" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="giu" d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 21h16"/></svg><span lang="it">Scarica per Windows</span><span lang="en">Download for Windows</span></a>
+          <div><p class="num" hidden></p><p class="info">TheLastNight.exe</p></div>
+        </div>
+      </div>
+      <div id="carica" aria-hidden="true"><i></i></div>
+    </div>
   </section>
-  <details id="impronta" hidden><summary><span lang="it">Impronta SHA-256 del file</span><span lang="en">SHA-256 of the file</span></summary><code></code></details>
+
+  <section id="boss">
+    <div class="fermo">
+      <div class="momento">
+        <h2><span lang="it">Il Palombaro</span><span lang="en">The Drowned Diver</span></h2>
+        <p><span lang="it">Ogni 7-10 round suona una campana e lui risale da una pozza d'acqua nera. Un'ancora al posto della mano destra, un lanciarpione e un getto di vapore sul braccio sinistro.</span><span lang="en">Every 7 to 10 rounds a bell tolls and it rises from a pool of black water. An anchor instead of its right hand, a harpoon launcher and a steam jet on its left arm.</span></p>
+      </div>
+      <div class="momento">
+        <h3><span lang="it">Mira all'oblò</span><span lang="en">Aim for the porthole</span></h3>
+        <p><span lang="it">La corazza ferma più di metà del danno. Rotto il vetro, la testa resta scoperta e lui rimane stordito.</span><span lang="en">Its armor stops more than half the damage. Break the glass and its head is exposed, and it is left stunned.</span></p>
+      </div>
+      <div class="momento">
+        <h3><span lang="it">Poi giragli dietro</span><span lang="en">Then get behind it</span></h3>
+        <p><span lang="it">Le bombole sulla schiena sono l'altro punto debole. Falle scoppiare e non userà più il vapore. Chi lo batte prende 1000 punti e le Munizioni al massimo.</span><span lang="en">The tanks on its back are the other weak point. Blow them up and it can't use steam any more. Beat it for 1000 points each and Max Ammo.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="armi">
+    <header>
+      <h2><span lang="it">Diciannove armi</span><span lang="en">Nineteen weapons</span></h2>
+      <p><span lang="it">Si comprano dai muri o escono dalla cassa misteriosa. Eccone otto<i class="con3d">: trascina per girarle, clicca per sparare</i>.</span><span lang="en">Buy them off the walls or pull them from the mystery box. Here are eight<i class="con3d">: drag to turn them, click to fire</i>.</span></p>
+    </header>
+    <div id="palco"></div>
+    <div id="scheda" aria-live="polite">
+      <div><b id="a-nome"></b><span id="a-tipo"></span></div>
+      <dl>
+        <div><dt><span lang="it">Danno</span><span lang="en">Damage</span></dt><dd id="a-danno"></dd></div>
+        <div><dt><span lang="it">Colpi</span><span lang="en">Magazine</span></dt><dd id="a-colpi"></dd></div>
+        <div><dt><span lang="it">Si trova</span><span lang="en">Found</span></dt><dd id="a-dove"></dd></div>
+      </dl>
+    </div>
+    <div id="scelta" role="group" aria-label="Armi / Weapons"></div>
+  </section>
+
+  <section id="mappe">
+    <header>
+      <div><h2><span lang="it">Otto mappe</span><span lang="en">Eight maps</span></h2>
+      <p style="margin-top:12px"><span lang="it">Da un forte in rovina a una nave in tempesta. Porte da aprire, zone nuove, segreti da trovare.</span><span lang="en">From a ruined fort to a ship in a storm. Doors to open, new areas, secrets to find.</span></p></div>
+      <div class="frecce"><button id="prima" aria-label="Mappa precedente / Previous map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button id="dopo" aria-label="Mappa successiva / Next map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    </header>
+    <div id="rullo" tabindex="0" role="region" aria-label="Mappe / Maps"></div>
+  </section>
+
+  <section id="installa">
+    <div class="dentro">
+      <div class="testa entra">
+        <h2><span lang="it">Come si installa</span><span lang="en">How to install</span></h2>
+        <div class="scarica">
+          <a class="btn" data-scarica href="TheLastNight.exe" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="giu" d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 21h16"/></svg><span lang="it">Scarica per Windows</span><span lang="en">Download for Windows</span></a>
+          <div><p class="num" hidden></p><p class="info">TheLastNight.exe</p></div>
+        </div>
+      </div>
+      <ol class="passi">
+        <li class="entra" style="--r:1"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6v24m-10-9 10 9 10-9"/><path d="M7 34v7h34v-7"/></svg><h3><span lang="it">Scarica il file</span><span lang="en">Download the file</span></h3><p><span lang="it">È uno solo, <b>TheLastNight.exe</b>. Funziona anche senza internet.</span><span lang="en">There's just one, <b>TheLastNight.exe</b>. It also works offline.</span></p></li>
+        <li class="entra" style="--r:2"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="8" width="36" height="32" rx="3"/><path d="M6 17h36M20 24l8 8m0-8-8 8"/></svg><h3><span lang="it">Chiudi il gioco vecchio</span><span lang="en">Close the old game</span></h3><p><span lang="it">Solo se lo hai già. Il file vecchio poi si può cancellare.</span><span lang="en">Only if you already have it. You can delete the old file afterwards.</span></p></li>
+        <li class="entra" style="--r:3"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M20 16.500v15L32 24z"/></svg><h3><span lang="it">Aprilo e gioca</span><span lang="en">Open it and play</span></h3><p><span lang="it">Record, livello e impostazioni restano quelli di prima.</span><span lang="en">Your records, level and settings stay as they were.</span></p></li>
+      </ol>
+      <div class="avviso entra">
+        <h3><span lang="it">Se Windows ti avvisa</span><span lang="en">If Windows warns you</span></h3>
+        <div>
+          <p lang="it">Il gioco non ha una firma digitale, quindi può comparire «PC protetto da Windows». Vuol dire che Windows non conosce ancora il file, non che ha trovato un virus.</p>
+          <p lang="en">The game has no digital signature, so you may see “Windows protected your PC”. It means Windows doesn't know the file yet, not that it found a virus.</p>
+          <p lang="it">Se invece l'antivirus dice di aver trovato un virus, non aprire il file e avvisa chi ti ha dato il gioco.</p>
+          <p lang="en">If your antivirus says it found a virus, don't open the file, and tell whoever gave you the game.</p>
+          <details id="impronta" hidden><summary><span lang="it">Impronta SHA-256 del file</span><span lang="en">SHA-256 of the file</span></summary><code></code></details>
+        </div>
+      </div>
+    </div>
+    <footer><span>The Last Night</span><a class="btn" data-scarica href="TheLastNight.exe" download><span lang="it">Scarica il gioco</span><span lang="en">Download the game</span></a><a href="#inizio"><span lang="it">Torna all'inizio</span><span lang="en">Back to top</span></a><small><span lang="it">Pioggia: «<a href="https://freesound.org/people/alex36917/sounds/524605/" target="_blank" rel="noopener">rain ambience</a>» di alex36917, <a href="https://creativecommons.org/licenses/by/4.0/deed.it" target="_blank" rel="noopener">CC BY 4.0</a>, tagliata e adattata.</span><span lang="en">Rain: “<a href="https://freesound.org/people/alex36917/sounds/524605/" target="_blank" rel="noopener">rain ambience</a>” by alex36917, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, trimmed and adapted.</span></small></footer>
+  </section>
 </main>
 <script>
+/* lingua, numero della versione e testi: funziona anche se la scena 3D non parte */
 (function () {
-  var $ = function (i) { return document.getElementById(i); }, V = null, D = {}, q = /[?&]l=(it|en)\b/.exec(location.search);
-  var lingua = q ? q[1] : /^it\b/i.test(navigator.language || '') ? 'it' : 'en';
+  var $ = function (i) { return document.getElementById(i); }, tutti = function (s) { return [].slice.call(document.querySelectorAll(s)); }, V = null, D = {}, q = /[?&]l=(it|en)\b/.exec(location.search);
+  var P = window.PAGINA = { lingua: q ? q[1] : /^it\b/i.test(navigator.language || '') ? 'it' : 'en', arma: 0 };
+  // nome, tipo, danno, colpi, dove si trova: dalla Scheda del gioco
+  P.armi = [
+    ['pistol', 'P-9 Ferro', 'P-9 Iron', 'Pistola', 'Pistol', '50', '8', "Dall'inizio", 'From the start'],
+    ['assault', 'Lince AR', 'Lynx AR', "Fucile d'assalto", 'Assault rifle', '98', '35', 'Muro, 1800 punti', 'Wall, 1800 points'],
+    ['shotgun', 'Pompa 12', 'Pump 12', 'Fucile a pompa', 'Pump shotgun', '70 × 8', '8', 'Muro, 1500 punti', 'Wall, 1500 points'],
+    ['sniper', 'Aquila', 'Eagle', 'Precisione con cannocchiale', 'Scoped sniper rifle', '800', '5', 'Cassa misteriosa', 'Mystery box'],
+    ['grandine', 'Grandine', 'Hailstorm', 'Mitragliatrice a sei canne rotanti', 'Six-barrel rotary machine gun', '62', '150', 'Cassa misteriosa', 'Mystery box'],
+    ['dardo', 'Dardo', 'Bolt', 'Balestra silenziosa, trapassa sei zombie', 'Silent crossbow, goes through six zombies', '2200', '1', 'Cassa misteriosa', 'Mystery box'],
+    ['ray', 'Raggio Lunare', 'Moonbeam', 'Prototipo, danno ad area', 'Prototype, area damage', '500', '20', 'Cassa misteriosa', 'Mystery box'],
+    ['tesla', 'Scintilla', 'Arc Spark', 'Prototipo, il fulmine salta fra sei zombie', 'Prototype, lightning chains across six zombies', '1400', '12', 'Cassa misteriosa', 'Mystery box']
+  ];
+  var mappe = [
+    ['forte', 'Il Forte', 'The Fort', 'Rovine di pietra sotto la luna piena, torce e nebbia.', 'Stone ruins under a full moon, torches and fog.'],
+    ['sanatorio', 'Sanatorio', 'Sanatorium', 'Un ospedale abbandonato, i neon che tremano, la pioggia fuori.', 'An abandoned hospital, flickering lights, rain outside.'],
+    ['stazione', 'Stazione', 'Rail Yard', 'Uno scalo merci sotto la pioggia, fra vagoni e lampioni.', 'A freight yard in the rain, among wagons and street lamps.'],
+    ['cimitero', 'Cimitero', 'Graveyard', 'Lapidi nella nebbia, una chiesa sventrata e la cripta sotto.', 'Headstones in the fog, a gutted church and the crypt below.'],
+    ['miniera', 'Miniera', 'The Mine', 'Gallerie nella roccia, lanterne a olio e carrelli.', 'Tunnels in the rock, oil lanterns and mine carts.'],
+    ['terme', 'Terme', 'Thermal Baths', 'Un albergo termale sotto la neve, le vasche che fumano ancora.', 'A spa hotel under the snow, its pools still steaming.'],
+    ['traghetto', 'Traghetto', 'The Ferry', 'Una nave alla deriva nella tempesta. Gli zombie salgono dalla fiancata.', 'A ship adrift in a storm. Zombies climb up its sides.'],
+    ['borgo', 'Il Borgo', 'The Hill Town', 'La sera della festa: la gente è scappata, le luci sono rimaste accese.', 'The night of the town fair: everyone fled, the lights stayed on.']
+  ];
+  $('rullo').innerHTML = mappe.map(function (m) {
+    return '<figure id="m-' + m[0] + '"><img src="foto/' + m[0] + '-p.webp" srcset="foto/' + m[0] + '-p.webp 800w, foto/' + m[0] + '.webp 1600w" sizes="(max-width:900px) 150vw, min(92vw,1240px)" width="1600" height="900" loading="lazy" decoding="async" draggable="false" alt=""><figcaption><b><span lang="it">' + m[1] + '</span><span lang="en">' + m[2] + '</span></b><span lang="it">' + m[3] + '</span><span lang="en">' + m[4] + '</span></figcaption></figure>';
+  }).join(''); tutti('#rullo img').forEach(function (i) { var si = function () { i.classList.add('si'); }; if (i.complete) si(); else i.onload = i.onerror = si; });
+  $('scelta').innerHTML = P.armi.map(function (a, i) { return '<button data-a="' + i + '"><span lang="it">' + a[1] + '</span><span lang="en">' + a[2] + '</span></button>'; }).join('');
+  function scrivi(id, t, muovi) { var e = $(id); if (e.textContent === t) return; e.textContent = t; if (muovi) { e.classList.remove('cambia'); void e.offsetWidth; e.classList.add('cambia'); } }
+  P.scheda = function (muovi) {
+    var a = P.armi[P.arma], n = P.lingua === 'it' ? 0 : 1; scrivi('a-nome', a[1 + n], muovi); scrivi('a-tipo', a[3 + n], muovi); scrivi('a-danno', a[5], muovi); scrivi('a-colpi', a[6], muovi); scrivi('a-dove', a[7 + n], muovi);
+    tutti('#scelta button').forEach(function (b, i) { b.setAttribute('aria-pressed', i === P.arma); });
+  };
+  P.scegli = function (i, scelta) { P.arma = (i + P.armi.length) % P.armi.length; P.scheda(true); var b = $('scelta').children[P.arma], s = $('scelta'); s.scrollTo({ left: b.offsetLeft - (s.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' }); if (P.cambiata) P.cambiata(P.arma, scelta); };
+  $('scelta').onclick = function (e) { var b = e.target.closest('button'); if (b) P.scegli(+b.dataset.a, true); };
   function mostra() {
-    var it = lingua === 'it'; document.documentElement.lang = lingua;
-    document.querySelectorAll('#lingua button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === lingua); });
-    $('num').hidden = !V; $('num').textContent = V ? (it ? 'Versione ' : 'Version ') + V : '';
-    var p = ['TheLastNight.exe'];
-    if (D.dimensione > 0) p.push((D.dimensione / 1e6).toLocaleString(lingua, { maximumFractionDigits: 0 }) + ' MB');
+    var it = P.lingua === 'it'; document.documentElement.lang = P.lingua;
+    tutti('#lingua button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === P.lingua); });
+    tutti('.num').forEach(function (e) { e.hidden = !V; e.textContent = V ? (it ? 'Versione ' : 'Version ') + V : ''; });
+    var p = []; if (D.dimensione > 0) p.push((D.dimensione / 1e6).toLocaleString(P.lingua, { maximumFractionDigits: 0 }) + ' MB');
     if (/^\d{4}-\d\d-\d\d$/.test(D.data)) p.push(new Date(D.data + 'T12:00:00').toLocaleDateString(it ? 'it-IT' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }));
-    $('info').textContent = p.join(', ');
+    tutti('.info').forEach(function (e) { e.textContent = p.length ? p.join(', ') : 'TheLastNight.exe'; });
     var h = /^[0-9a-f]{64}$/.test(D.sha256); $('impronta').hidden = !h; if (h) document.querySelector('#impronta code').textContent = D.sha256;
-    if (/^https:\/\//.test(D.exe)) $('scarica').href = D.exe;
+    if (/^https:\/\//.test(D.exe)) tutti('[data-scarica]').forEach(function (a) { a.href = D.exe; });
+    P.scheda();
   }
-  $('lingua').onclick = function (e) { var l = e.target.dataset.l; if (l) { lingua = l; mostra(); } };
+  $('lingua').onclick = function (e) { var l = e.target.dataset.l; if (l) { P.lingua = l; mostra(); } };
   // senza questi due file la pagina funziona lo stesso: mancano solo numero, dimensione e impronta
   function leggi(f, fai) { if (window.fetch) fetch(f, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (x) { if (x) { fai(x); mostra(); } }).catch(function () {}); }
   leggi('versione.json', function (x) { if (/^\d+(\.\d+){0,2}$/.test(x.versione)) V = x.versione; });
   leggi('dati.json', function (x) { D = x; });
   mostra();
+  // le mappe: frecce, tasti, e la foto che scorre un po' dentro la cornice
+  var R = $('rullo'), F = [].slice.call(R.children), fermo = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches, atteso = false;
+  function centro() { var c = R.scrollLeft + R.clientWidth / 2, k = 0, m = 1e9; F.forEach(function (f, i) { var d = Math.abs(f.offsetLeft + f.offsetWidth / 2 - c); if (d < m) { m = d; k = i; } }); return k; }
+  function vai(i) { var f = F[Math.max(0, Math.min(F.length - 1, i))]; R.scrollTo({ left: f.offsetLeft - (R.clientWidth - f.offsetWidth) / 2, behavior: fermo ? 'auto' : 'smooth' }); }
+  function spinta() {
+    atteso = false; var c = R.scrollLeft + R.clientWidth / 2, k = centro(); P.mappa = mappe[k][0]; $('prima').disabled = k === 0; $('dopo').disabled = k === F.length - 1; if (fermo) return;
+    F.forEach(function (f) { var d = (f.offsetLeft + f.offsetWidth / 2 - c) / R.clientWidth; if (Math.abs(d) > 1.6) return; var e = Math.sign(d) * Math.max(0, Math.abs(d) - .2); f.firstChild.style.transform = 'translate3d(' + (-d * 6).toFixed(2) + '%,0,0)'; f.lastChild.style.transform = 'translate3d(' + (e * 110).toFixed(1) + 'px,0,0)'; f.lastChild.style.opacity = Math.max(0, 1 - Math.abs(e) * 2.6).toFixed(3); });
+  }
+  R.addEventListener('scroll', function () { if (!atteso) { atteso = true; requestAnimationFrame(spinta); } }, { passive: true }); addEventListener('resize', spinta);
+  $('prima').onclick = function () { vai(centro() - 1); }; $('dopo').onclick = function () { vai(centro() + 1); };
+  R.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); vai(centro() + (e.key === 'ArrowRight' ? 1 : -1)); } });
+  // con il mouse si trascina, e alla fine si ferma sulla foto piu' vicina
+  var g = null; R.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse' && !e.button) g = { x: e.clientX, s: R.scrollLeft, ox: e.clientX, v: 0, m: 0 }; });
+  R.addEventListener('pointermove', function (e) { if (!g) return; var d = e.clientX - g.x; if (!g.m) { if (Math.abs(d) < 5) return; g.m = 1; clearTimeout(R.posa); R.setPointerCapture(e.pointerId); R.classList.add('preso'); } g.v = g.v * .6 + (e.clientX - g.ox) * .4; g.ox = e.clientX; R.scrollLeft = g.s - d; });
+  function lascia() { if (g && g.m) { var k = centro(), i = Math.abs(g.v) > 4 && Math.abs(F[k].offsetLeft + F[k].offsetWidth / 2 - R.scrollLeft - R.clientWidth / 2) < F[k].offsetWidth * .5 ? k - Math.sign(g.v) : k; vai(i); R.posa = setTimeout(function () { R.classList.remove('preso'); }, 700); } g = null; } R.addEventListener('pointerup', lascia); R.addEventListener('pointercancel', lascia);
+  spinta();
+  // barra in alto e cose che entrano
+  function barra() { $('barra').classList.toggle('piena', scrollY > innerHeight * .8); } addEventListener('scroll', barra, { passive: true }); barra();
+  if (window.IntersectionObserver) {
+    var o = new IntersectionObserver(function (v) { v.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('vista'); o.unobserve(x.target); } }); }, { rootMargin: '0px 0px -8% 0px' }); tutti('.entra').forEach(function (e) { o.observe(e); });
+    var n = new IntersectionObserver(function (v) { v.forEach(function (x) { var a = document.querySelector('#barra nav a[data-s="' + x.target.id + '"]'); if (x.isIntersecting) tutti('#barra nav a').forEach(function (b) { b.classList.remove('qui'); }); if (a) a.classList.toggle('qui', x.isIntersecting); }); }, { rootMargin: '-50% 0px -49% 0px' }); tutti('main>section').forEach(function (s) { n.observe(s); });
+  } else tutti('.entra').forEach(function (e) { e.classList.add('vista'); });
+  // se la scena 3D non arriva in tempo si vede il logo fermo
+  P.rinuncia = function () { document.documentElement.classList.remove('attesa', 'tre', 'salto'); }; P.scade = setTimeout(P.rinuncia, 15000);
 })();
 </script>
+<script src="pagina.js" defer onerror="PAGINA.rinuncia()"></script>
 </body>
 </html>
