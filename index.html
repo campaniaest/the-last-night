@@ -145,6 +145,7 @@ html:not(.tre) #armi{min-height:0;grid-template-rows:auto auto auto}html:not(.tr
 .avviso{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px 40px;background:rgba(9,8,13,.88);border-radius:14px;padding:28px 26px}
 .avviso div{display:grid;gap:12px;font-weight:300;max-width:62ch}
 .avviso h3{color:var(--gold)}
+#unreal h3 small{display:block;margin-top:6px;font-size:16px;font-weight:300;opacity:.7}#unreal .scarica{justify-content:flex-start;margin-top:6px}#unreal ol{list-style:decimal;padding-left:1.3em;line-height:1.75}
 #impronta{font-size:16px;margin-top:4px}#crediti{font-size:14px;opacity:.5;margin-top:-10px}#crediti p{font-size:14px}summary{cursor:pointer;width:fit-content;padding:8px 0}
 code{display:block;margin:4px 0 0;font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 footer{margin-top:auto;padding:88vh 0 38px;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:18px 40px;font-weight:300;font-size:16px;text-shadow:0 1px 10px #000}
@@ -260,6 +261,20 @@ html:not(.tre):not(.attesa) #inizio{height:100vh;height:100svh}html:not(.tre) bo
         <li class="entra" style="--r:2"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="8" width="36" height="32" rx="3"/><path d="M6 17h36M20 24l8 8m0-8-8 8"/></svg><h3><span lang="it">Chiudi il gioco vecchio</span><span lang="en">Close the old game</span></h3><p><span lang="it">Solo se lo hai già. Il file vecchio poi si può cancellare.</span><span lang="en">Only if you already have it. You can delete the old file afterwards.</span></p></li>
         <li class="entra" style="--r:3"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M20 16.500v15L32 24z"/></svg><h3><span lang="it">Aprilo e gioca</span><span lang="en">Open it and play</span></h3><p><span lang="it">Record, livello e impostazioni restano quelli di prima.</span><span lang="en">Your records, level and settings stay as they were.</span></p></li>
       </ol>
+      <!-- la versione Unreal: si vede solo se c'e' versione-unreal.json, che mette chi la pubblica (non pubblica.py) -->
+      <div class="avviso" id="unreal" hidden>
+        <h3><span lang="it">Versione Unreal</span><span lang="en">Unreal version</span><small><span lang="it">Anteprima</span><span lang="en">Preview</span></small></h3>
+        <div>
+          <p lang="it">Lo stesso gioco, disegnato con Unreal Engine 5. Se i numeri di versione sono uguali giocate insieme anche se un amico ha quella normale. Serve una scheda video con DirectX 12: se la tua è vecchia, usa il gioco qui sopra.</p>
+          <p lang="en">The same game, drawn with Unreal Engine 5. If the version numbers match, you can play together even if a friend has the regular one. It needs a DirectX 12 graphics card: if yours is old, use the game above.</p>
+          <ol lang="it"><li>Scarica il file zip.</li><li>Tasto destro sul file, poi «Estrai tutto».</li><li>Nella cartella nuova apri <b>TheLastNight.exe</b>.</li></ol>
+          <ol lang="en"><li>Download the zip file.</li><li>Right-click it, then “Extract All”.</li><li>In the new folder open <b>TheLastNight.exe</b>.</li></ol>
+          <p lang="it">La prima volta prende livello, rottami e impostazioni dal gioco che hai già. Da lì in poi i due giochi vanno avanti separati.</p>
+          <p lang="en">The first time, it copies level, scrap and settings from the game you already have. After that the two games keep separate progress.</p>
+          <div class="scarica"><a class="btn" id="scarica-unreal" href="#unreal"><span lang="it">Scarica la versione Unreal</span><span lang="en">Download the Unreal version</span></a><p id="info-unreal"></p></div>
+          <details id="impronta-unreal" hidden><summary><span lang="it">Impronta SHA-256 del file</span><span lang="en">SHA-256 of the file</span></summary><code></code></details>
+        </div>
+      </div>
       <div class="avviso entra">
         <h3><span lang="it">Se Windows ti avvisa</span><span lang="en">If Windows warns you</span></h3>
         <div>
@@ -268,7 +283,7 @@ html:not(.tre):not(.attesa) #inizio{height:100vh;height:100svh}html:not(.tre) bo
           <p lang="it">Se invece l'antivirus dice di aver trovato un virus, non aprire il file e avvisa chi ti ha dato il gioco.</p>
           <p lang="en">If your antivirus says it found a virus, don't open the file, and tell whoever gave you the game.</p>
           <details id="impronta" hidden><summary><span lang="it">Impronta SHA-256 del file</span><span lang="en">SHA-256 of the file</span></summary><code></code></details>
-          <details id="crediti"><summary><span lang="it">Crediti</span><span lang="en">Credits</span></summary><p><span lang="it">Pioggia: «<a href="https://freesound.org/people/alex36917/sounds/524605/" target="_blank" rel="noopener">rain ambience</a>» di alex36917, <a href="https://creativecommons.org/licenses/by/4.0/deed.it" target="_blank" rel="noopener">CC BY 4.0</a>, tagliata e adattata.</span><span lang="en">Rain: “<a href="https://freesound.org/people/alex36917/sounds/524605/" target="_blank" rel="noopener">rain ambience</a>” by alex36917, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, trimmed and adapted.</span></p></details>
+          <details id="crediti"><summary><span lang="it">Crediti</span><span lang="en">Credits</span></summary><p><span lang="it">Pioggia: «<a href="https://freesound.org/people/alex36917/sounds/524605/" target="_blank" rel="noopener">rain ambience</a>» di alex36917, <a href="https://creativecommons.org/licenses/by/4.0/deed.it" target="_blank" rel="noopener">CC BY 4.0</a>, tagliata e adattata.</span><span lang="en">Rain: “<a href="https://freesound.org/people/alex36917/sounds/524605/" target="_blank" rel="noopener">rain ambience</a>” by alex36917, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, trimmed and adapted.</span></p><p id="crediti-unreal" hidden>The Last Night uses Unreal® Engine. Unreal® is a trademark or registered trademark of Epic Games, Inc. in the United States of America and elsewhere. Unreal® Engine, Copyright 1998 – 2026, Epic Games, Inc. All rights reserved.</p></details>
         </div>
       </div>
     </div>
@@ -278,7 +293,7 @@ html:not(.tre):not(.attesa) #inizio{height:100vh;height:100svh}html:not(.tre) bo
 <script>
 /* lingua, numero della versione e testi: funziona anche se la scena 3D non parte */
 (function () {
-  var $ = function (i) { return document.getElementById(i); }, tutti = function (s) { return [].slice.call(document.querySelectorAll(s)); }, V = null, D = {}, q = /[?&]l=(it|en)\b/.exec(location.search);
+  var $ = function (i) { return document.getElementById(i); }, tutti = function (s) { return [].slice.call(document.querySelectorAll(s)); }, V = null, D = {}, U = null, q = /[?&]l=(it|en)\b/.exec(location.search);
   var P = window.PAGINA = { lingua: q ? q[1] : /^it\b/i.test(navigator.language || '') ? 'it' : 'en', arma: 0 };
   // nome, tipo, danno, colpi, dove si trova: dalla Scheda del gioco
   P.armi = [
@@ -321,6 +336,11 @@ html:not(.tre):not(.attesa) #inizio{height:100vh;height:100svh}html:not(.tre) bo
     tutti('.info').forEach(function (e) { e.textContent = p.length ? p.join(', ') : 'TheLastNight.exe'; });
     var h = /^[0-9a-f]{64}$/.test(D.sha256); $('impronta').hidden = !h; if (h) document.querySelector('#impronta code').textContent = D.sha256;
     if (/^https:\/\//.test(D.exe)) tutti('[data-scarica]').forEach(function (a) { a.href = D.exe; });
+    if (U) {
+      var u = [(it ? 'Versione ' : 'Version ') + U.versione]; if (U.dimensione > 0) u.push((U.dimensione / 1e9).toLocaleString(P.lingua, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' GB');
+      $('unreal').hidden = $('crediti-unreal').hidden = false; $('scarica-unreal').href = U.file; $('info-unreal').textContent = u.join(', ');
+      h = /^[0-9a-f]{64}$/.test(U.sha256); $('impronta-unreal').hidden = !h; if (h) document.querySelector('#impronta-unreal code').textContent = U.sha256;
+    }
     P.scheda();
   }
   $('lingua').onclick = function (e) { var l = e.target.dataset.l; if (l) { P.lingua = l; mostra(); } };
@@ -328,6 +348,7 @@ html:not(.tre):not(.attesa) #inizio{height:100vh;height:100svh}html:not(.tre) bo
   function leggi(f, fai) { if (window.fetch) fetch(f, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (x) { if (x) { fai(x); mostra(); } }).catch(function () {}); }
   leggi('versione.json', function (x) { if (/^\d+(\.\d+){0,2}$/.test(x.versione)) V = x.versione; });
   leggi('dati.json', function (x) { D = x; });
+  leggi('versione-unreal.json', function (x) { if (/^\d+(\.\d+){0,2}$/.test(x.versione) && /^https:\/\/github\.com\/campaniaest\/the-last-night\/releases\/download\/[\w.-]+\/[\w.-]+\.zip$/.test(x.file)) U = x; });
   mostra();
   // le mappe: frecce, tasti, e la foto che scorre un po' dentro la cornice
   var R = $('rullo'), F = [].slice.call(R.children), fermo = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches, atteso = false;
