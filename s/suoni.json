@@ -28,6 +28,7 @@
  "m_terme": {"ciclo": true, "durata": 8.0, "da": 0.12, "a": 8.12},
  "m_traghetto": {"ciclo": true, "durata": 9.5, "da": 0.12, "a": 9.62},
  "m_borgo": {"ciclo": true, "durata": 6.2304, "da": 0.12, "a": 6.35039},
+ "m_corsa": {"ciclo": true, "durata": 14.0, "da": 0.12, "a": 14.12},
  "zombie1": {"durata": 2.0},
  "zombie2": {"durata": 1.888},
  "zombie3": {"durata": 1.599},

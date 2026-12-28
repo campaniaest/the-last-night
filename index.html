@@ -242,7 +242,7 @@ html.quieto{scroll-behavior:auto}.quieto *,.quieto *::before,.quieto *::after{an
 
   <section id="mappe">
     <header>
-      <div><h2><span lang="it">Otto mappe</span><span lang="en">Eight maps</span></h2>
+      <div><h2><span lang="it">Nove mappe</span><span lang="en">Nine maps</span></h2>
       <p style="margin-top:12px"><span lang="it">Da un forte in rovina a una nave in tempesta. Porte da aprire, zone nuove, segreti da trovare.</span><span lang="en">From a ruined fort to a ship in a storm. Doors to open, new areas, secrets to find.</span></p></div>
       <div class="frecce"><button id="prima" aria-label="Mappa precedente / Previous map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button id="dopo" aria-label="Mappa successiva / Next map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
     </header>
@@ -316,7 +316,8 @@ html.quieto{scroll-behavior:auto}.quieto *,.quieto *::before,.quieto *::after{an
     ['miniera', 'Miniera', 'The Mine', 'Gallerie nella roccia, lanterne a olio e carrelli.', 'Tunnels in the rock, oil lanterns and mine carts.'],
     ['terme', 'Terme', 'Thermal Baths', 'Un albergo termale sotto la neve, le vasche che fumano ancora.', 'A spa hotel under the snow, its pools still steaming.'],
     ['traghetto', 'Traghetto', 'The Ferry', 'Una nave alla deriva nella tempesta. Gli zombie salgono dalla fiancata.', 'A ship adrift in a storm. Zombies climb up its sides.'],
-    ['borgo', 'Il Borgo', 'The Hill Town', 'La sera della festa: la gente è scappata, le luci sono rimaste accese.', 'The night of the town fair: everyone fled, the lights stayed on.']
+    ['borgo', 'Il Borgo', 'The Hill Town', 'La sera della festa: la gente è scappata, le luci sono rimaste accese.', 'The night of the town fair: everyone fled, the lights stayed on.'],
+    ['corsa', 'Treno in corsa', 'Runaway Train', 'Due treni lanciati nella notte. Si combatte fra i vagoni e sui tetti.', 'Two trains racing through the night. You fight between the cars and on the roofs.']
   ];
   $('rullo').innerHTML = mappe.map(function (m) {
     return '<figure id="m-' + m[0] + '"><img src="foto/' + m[0] + '-p.webp" srcset="foto/' + m[0] + '-p.webp 800w, foto/' + m[0] + '.webp 1600w" sizes="(max-width:900px) 150vw, min(92vw,1240px)" width="1600" height="900" loading="lazy" decoding="async" draggable="false" alt=""><figcaption><b><span lang="it">' + m[1] + '</span><span lang="en">' + m[2] + '</span></b><span lang="it">' + m[3] + '</span><span lang="en">' + m[4] + '</span></figcaption></figure>';
