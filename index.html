@@ -13,6 +13,8 @@
 /* la scena 3D parte solo se il computer la regge: se no resta il logo fermo di sempre */
 (function (h) {
   h.classList.add('js');
+  // in Windows gli effetti di animazione si spengono spesso solo per velocita': li' l'animazione parte lo stesso, ma senza lampi (pagina.js). Altrove "riduci movimento" si rispetta
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches && !/Windows/.test(navigator.userAgent)) h.classList.add('quieto');
   try { var c = document.createElement('canvas'); if (window.WebAssembly && c.getContext('webgl2')) h.classList.add('attesa', 'tre'); } catch (e) {}
 })(document.documentElement);
 </script>
@@ -172,7 +174,7 @@ html:not(.tre):not(.attesa) #inizio{height:100vh;height:100svh}html:not(.tre) bo
   #armi{padding-top:90px}#armi header{gap:8px}
 }
 @media(max-height:560px) and (min-width:561px){#invito{gap:12px}#invito>p{display:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.tre .entra{opacity:1;transform:none}#inizio{height:100svh}}
+html.quieto{scroll-behavior:auto}.quieto *,.quieto *::before,.quieto *::after{animation:none!important;transition:none!important}.quieto.tre .entra{opacity:1;transform:none}.quieto #inizio{height:100svh}
 </style>
 </head>
 <body>
@@ -351,7 +353,7 @@ html:not(.tre):not(.attesa) #inizio{height:100vh;height:100svh}html:not(.tre) bo
   leggi('versione-unreal.json', function (x) { if (/^\d+(\.\d+){0,2}$/.test(x.versione) && /^https:\/\/github\.com\/campaniaest\/the-last-night\/releases\/download\/[\w.-]+\/[\w.-]+\.zip$/.test(x.file)) U = x; });
   mostra();
   // le mappe: frecce, tasti, e la foto che scorre un po' dentro la cornice
-  var R = $('rullo'), F = [].slice.call(R.children), fermo = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches, atteso = false;
+  var R = $('rullo'), F = [].slice.call(R.children), fermo = document.documentElement.classList.contains('quieto'), atteso = false;
   function centro() { var c = R.scrollLeft + R.clientWidth / 2, k = 0, m = 1e9; F.forEach(function (f, i) { var d = Math.abs(f.offsetLeft + f.offsetWidth / 2 - c); if (d < m) { m = d; k = i; } }); return k; }
   function vai(i) { var f = F[Math.max(0, Math.min(F.length - 1, i))]; R.scrollTo({ left: f.offsetLeft - (R.clientWidth - f.offsetWidth) / 2, behavior: fermo ? 'auto' : 'smooth' }); }
   function spinta() {
