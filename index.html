@@ -330,7 +330,7 @@ html:not(.tre):not(.attesa) #inizio{height:100vh;height:100svh}html:not(.tre) bo
   function mostra() {
     var it = P.lingua === 'it'; document.documentElement.lang = P.lingua;
     tutti('#lingua button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === P.lingua); });
-    tutti('.num').forEach(function (e) { e.hidden = !V; e.textContent = V ? (it ? 'Versione ' : 'Version ') + V : ''; });
+    tutti('.num').forEach(function (e) { var v = /^\d+(\.\d+){0,2}$/.test(D.versione) ? D.versione : V; e.hidden = !v; e.textContent = v ? (it ? 'Versione ' : 'Version ') + v : ''; });
     var p = []; if (D.dimensione > 0) p.push((D.dimensione / 1e6).toLocaleString(P.lingua, { maximumFractionDigits: 0 }) + ' MB');
     if (/^\d{4}-\d\d-\d\d$/.test(D.data)) p.push(new Date(D.data + 'T12:00:00').toLocaleDateString(it ? 'it-IT' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }));
     tutti('.info').forEach(function (e) { e.textContent = p.length ? p.join(', ') : 'TheLastNight.exe'; });
@@ -347,7 +347,7 @@ html:not(.tre):not(.attesa) #inizio{height:100vh;height:100svh}html:not(.tre) bo
   // senza questi due file la pagina funziona lo stesso: mancano solo numero, dimensione e impronta
   function leggi(f, fai) { if (window.fetch) fetch(f, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (x) { if (x) { fai(x); mostra(); } }).catch(function () {}); }
   leggi('versione.json', function (x) { if (/^\d+(\.\d+){0,2}$/.test(x.versione)) V = x.versione; });
-  leggi('dati.json', function (x) { D = x; });
+  leggi('dati.json', function (x) { D = x; }); // se dati.json ha «versione», la pagina mostra quella: versione.json la legge anche il gioco, per avvisare
   leggi('versione-unreal.json', function (x) { if (/^\d+(\.\d+){0,2}$/.test(x.versione) && /^https:\/\/github\.com\/campaniaest\/the-last-night\/releases\/download\/[\w.-]+\/[\w.-]+\.zip$/.test(x.file)) U = x; });
   mostra();
   // le mappe: frecce, tasti, e la foto che scorre un po' dentro la cornice
