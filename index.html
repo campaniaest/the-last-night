@@ -7,6 +7,15 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#05060a">
 <title>The Last Night</title>
+<meta name="description" content="Sparatutto in prima persona a ondate di zombie per PC: nove mappe, nove boss, ventotto armi. Da solo o in quattro.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Last Night">
+<meta property="og:description" content="Sparatutto a ondate di zombie per PC: nove mappe, nove boss, ventotto armi. Da solo o in quattro.">
+<meta property="og:url" content="https://campaniaest.github.io/the-last-night/">
+<meta property="og:image" content="https://campaniaest.github.io/the-last-night/foto/anteprima.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="luna.png">
 <link rel="preload" href="oswald.woff2" as="font" type="font/woff2" crossorigin>
 <script>
@@ -20,14 +29,15 @@
 </script>
 <style>
 @font-face{font-family:Oswald;font-weight:200 700;font-display:swap;src:url(oswald.woff2) format('woff2')}
-:root{color-scheme:dark;--notte:#05060a;--red:#c3141d;--ink:#efe6d2;--gold:#f2c14e;--line:rgba(239,230,210,.16);--lato:max(20px,5vw);--esci:cubic-bezier(.16,1,.3,1)}
+:root{color-scheme:dark;--notte:#05060a;--red:#c3141d;--ink:#efe6d2;--gold:#f2c14e;--line:rgba(239,230,210,.16);--lato:max(1.25rem,5vw);--esci:cubic-bezier(.16,1,.3,1);--va:cubic-bezier(.65,0,.15,1)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--notte);color:var(--ink);font:400 18px/1.55 Oswald,Impact,"Arial Narrow",sans-serif;overflow-x:clip}
+/* tutte le misure sono in rem: sugli schermi grandi (da 2000 punti in su) la pagina cresce tutta insieme */
+html{font-size:max(16px,min(.83vw,1.6vh));-webkit-text-size-adjust:100%}html:not(.tre){scroll-behavior:smooth}html.lenis,html.lenis body{height:auto}
+body{margin:0;background:var(--notte);color:var(--ink);font:400 1.125rem/1.55 Oswald,Impact,"Arial Narrow",sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
 img{max-width:100%;display:block}
-h2{font-size:clamp(38px,5.2vw,68px);line-height:1.04;font-weight:600;text-wrap:balance}
-h3{font-size:22px;line-height:1.25;font-weight:500}
+h2{font-size:clamp(2.375rem,5.2vw,4.25rem);line-height:1.04;font-weight:600;text-wrap:balance}
+h3{font-size:1.375rem;line-height:1.25;font-weight:500}
 p{text-wrap:pretty}
 a{color:inherit}
 a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
@@ -40,9 +50,9 @@ main,footer{position:relative}main{transition:opacity .22s}.tre.salto #scena,.sa
 section{position:relative}
 
 /* bottone rosso, con la luce che ci passa sopra */
-.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.6em;overflow:hidden;font-weight:700;font-size:24px;line-height:1.2;color:#fff;background:linear-gradient(#d61a24,#ab0f17);border-radius:10px;padding:17px 38px;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 6px 0 #5c0207,0 14px 44px rgba(214,20,20,.38);transition:transform .25s var(--esci),box-shadow .25s var(--esci),filter .25s}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.6em;overflow:hidden;font-weight:700;font-size:1.5rem;line-height:1.2;color:#fff;background:linear-gradient(#d61a24,#ab0f17);border-radius:.625rem;padding:1.0625rem 2.375rem;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 .375rem 0 #5c0207,0 .875rem 2.75rem rgba(214,20,20,.38);transition:transform .25s var(--esci),box-shadow .25s var(--esci),filter .25s}
 .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 38%,rgba(255,236,214,.42) 50%,transparent 62%);transform:translateX(-110%)}
-.btn:hover{transform:translateY(-3px);filter:brightness(1.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 9px 0 #5c0207,0 20px 60px rgba(226,30,20,.6)}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 .5625rem 0 #5c0207,0 1.25rem 3.75rem rgba(226,30,20,.6)}
 .btn:hover::after{transform:translateX(110%);transition:transform .8s var(--esci)}
 .btn:active{transform:translateY(4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2px 0 #5c0207;transition-duration:.06s}
 .btn svg{width:.95em;height:.95em;flex:none}
@@ -50,131 +60,181 @@ section{position:relative}
 @keyframes giu{0%{transform:translateY(-5px);opacity:0}45%{opacity:1}100%{transform:translateY(3px);opacity:1}}
 
 /* barra in alto */
-#barra{position:fixed;z-index:5;inset:0 0 auto;display:flex;align-items:center;gap:26px;padding:14px var(--lato)}
-#barra::before{content:"";position:absolute;inset:0 0 -20px;z-index:-1;background:linear-gradient(rgba(5,6,10,.97) 58%,rgba(5,6,10,0));opacity:0;transition:opacity .4s;pointer-events:none}
+#barra{position:fixed;z-index:5;inset:0 0 auto;display:flex;align-items:center;gap:1.625rem;padding:.875rem var(--lato)}
+#barra::before{content:"";position:absolute;inset:0 0 -1.25rem;z-index:-1;background:linear-gradient(rgba(5,6,10,.97) 58%,rgba(5,6,10,0));opacity:0;transition:opacity .4s;pointer-events:none}
 #barra.piena::before{opacity:1}
-#casa{display:flex;align-items:center;gap:10px;font-weight:600;font-size:20px;text-decoration:none;opacity:0;transform:translateY(-8px);transition:opacity .4s,transform .5s var(--esci);pointer-events:none}
-#casa img{width:34px;height:34px}
+#casa{display:flex;align-items:center;gap:.625rem;font-weight:600;font-size:1.25rem;text-decoration:none;opacity:0;transform:translateY(-.5rem);transition:opacity .4s,transform .5s var(--esci);pointer-events:none}
+#casa img{width:2.125rem;height:2.125rem}
 .piena #casa{opacity:1;transform:none;pointer-events:auto}
 #barra nav{display:flex;gap:4px;margin-left:auto}
-#barra nav a{position:relative;padding:10px 14px;text-decoration:none;font-size:17px;opacity:.82;transition:opacity .2s}
-#barra nav a::after{content:"";position:absolute;left:14px;right:14px;bottom:7px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--esci)}
+#casa,#barra nav a{white-space:nowrap}#barra nav a{position:relative;padding:.625rem .875rem;text-decoration:none;font-size:1.0625rem;opacity:.82;transition:opacity .2s}
+#barra nav a::after{content:"";position:absolute;left:.875rem;right:.875rem;bottom:.4375rem;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--esci)}
 #barra nav a:hover,#barra nav a.qui{opacity:1}#barra nav a:hover::after,#barra nav a.qui::after{transform:none}
-#lingua{display:flex;gap:4px;margin-right:134px}.sposta{transform:translateX(134px);transition:transform .5s var(--esci)}.piena .sposta{transform:none}
-#lingua button{font-weight:500;font-size:15px;background:none;border:0;border-bottom:2px solid transparent;min-width:44px;min-height:44px;opacity:.65;transition:opacity .2s,border-color .2s}
+#lingua{display:flex;gap:4px;margin-right:8.375rem}.sposta{transform:translateX(8.375rem);transition:transform .5s var(--esci)}.piena .sposta{transform:none}
+#lingua button{font-weight:500;font-size:.9375rem;background:none;border:0;border-bottom:2px solid transparent;min-width:2.75rem;min-height:2.75rem;opacity:.65;transition:opacity .2s,border-color .2s}
 #lingua button:hover{opacity:1}#lingua button[aria-pressed=true]{opacity:1;border-color:var(--red)}
-#suono{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;margin-right:-12px;background:none;border:1px solid var(--line);border-radius:22px;font-size:16px;opacity:.85}#suono:hover,#suono[aria-pressed=true]{opacity:1}#suono[aria-pressed=true]{border-color:var(--red)}
-#suono svg{width:22px;height:22px}#suono .si{display:none}#suono[aria-pressed=true] .si{display:inline;animation:onda 1.6s ease-in-out infinite}#suono[aria-pressed=true] .si+.si{animation-delay:.25s}#suono[aria-pressed=true] .no{display:none}
-@keyframes onda{50%{opacity:.35}}#suono.invita{animation:invita 2.6s ease-out 7s infinite}@keyframes invita{0%{box-shadow:0 0 0 0 rgba(239,60,40,.55)}60%,100%{box-shadow:0 0 0 12px rgba(239,60,40,0)}}
+#suono{display:flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:0 .875rem;margin-right:-.75rem;background:none;border:1px solid var(--line);border-radius:1.375rem;font-size:1rem;opacity:.85}#suono:hover,#suono[aria-pressed=true]{opacity:1}#suono[aria-pressed=true]{border-color:var(--red)}
+#suono svg{width:1.375rem;height:1.375rem}#suono .si{display:none}#suono[aria-pressed=true] .si{display:inline;animation:onda 1.6s ease-in-out infinite}#suono[aria-pressed=true] .si+.si{animation-delay:.25s}#suono[aria-pressed=true] .no{display:none}
+@keyframes onda{50%{opacity:.35}}#suono.invita{animation:invita 2.6s ease-out 7s infinite}@keyframes invita{0%{box-shadow:0 0 0 0 rgba(239,60,40,.55)}60%,100%{box-shadow:0 0 0 .75rem rgba(239,60,40,0)}}
 html:not(.tre) #suono{display:none}
-#presto{position:absolute;right:var(--lato);font-size:17px;padding:9px 20px 10px;border-radius:8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 3px 0 #5c0207;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .4s,visibility .4s,transform .5s var(--esci),filter .25s}
+#presto{position:absolute;right:var(--lato);font-size:1.0625rem;padding:.5625rem 1.25rem .625rem;border-radius:.5rem;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 3px 0 #5c0207;opacity:0;visibility:hidden;transform:translateY(-.5rem);transition:opacity .4s,visibility .4s,transform .5s var(--esci),filter .25s}
 .piena #presto{opacity:1;visibility:visible;transform:none}
 
 /* apertura */
 #inizio{height:230vh;height:230lvh}
-#inizio .fermo{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 var(--lato) clamp(26px,5vh,56px);text-align:center;overflow:hidden}
-#inizio h1{position:absolute;left:50%;top:41%;width:min(88vw,1180px,150vh);transform:translate(-50%,-50%);line-height:0;transition:opacity .4s}
+#inizio .fermo{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 var(--lato) clamp(1.625rem,5vh,3.5rem);text-align:center;overflow:hidden}
+#inizio h1{position:absolute;left:50%;top:41%;width:min(88vw,73.75rem,150vh);transform:translate(-50%,-50%);line-height:0;transition:opacity .4s}
 #inizio h1 img{width:100%;height:auto}
 .attesa #inizio h1,.tre #inizio h1{opacity:0}
-#invito{display:grid;justify-items:center;gap:22px;max-width:760px;will-change:transform,opacity}
-#invito>p{font-size:clamp(18px,1.55vw,23px);line-height:1.45;font-weight:300;max-width:38em;text-shadow:0 2px 18px #000,0 0 4px #000}
-.scarica{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px 26px;text-align:left}
-.num[hidden]{display:block!important;visibility:hidden}.num:empty::before{content:"\00a0"}.num{color:var(--gold);font-size:21px;font-weight:500;line-height:1.3}
-.info{font-size:16px;opacity:.78;line-height:1.35}
+#invito{display:grid;justify-items:center;gap:1.375rem;max-width:47.5rem;will-change:transform,opacity}
+#invito>p{font-size:clamp(1.125rem,1.55vw,1.4375rem);line-height:1.45;font-weight:300;max-width:38em;text-shadow:0 2px 1.125rem #000,0 0 4px #000}
+.scarica{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1rem 1.625rem;text-align:left}
+.num[hidden]{display:block!important;visibility:hidden}.num:empty::before{content:"\00a0"}.num{color:var(--gold);font-size:1.3125rem;font-weight:500;line-height:1.3}
+.info{font-size:1rem;opacity:.78;line-height:1.35}
 .js #invito>*{animation:sale 1.1s var(--esci) both .25s}.js #invito>:nth-child(2){animation-delay:.4s}
-@keyframes sale{from{opacity:0;transform:translateY(26px)}}
+@keyframes sale{from{opacity:0;transform:translateY(1.625rem)}}
 #carica{position:absolute;left:0;right:0;bottom:0;height:3px;opacity:0;transition:opacity .5s}
 .attesa #carica{opacity:1}
 #carica i{display:block;height:100%;background:linear-gradient(90deg,transparent,var(--red) 40%,#ff6a4d);transform-origin:left;transform:scaleX(.02);transition:transform .3s}
 
-/* il boss: tre momenti sopra la stessa scena */
-#boss{height:360vh;height:360lvh}
+/* i boss: la scena 3D sfila dietro, qui ci sono i testi. Cambiano classe (prima, qui) e si muovono da soli, in fila */
+#boss{height:683vh;height:683lvh}
 #boss .fermo{position:sticky;top:0;height:100vh;height:100svh;padding:0 var(--lato);overflow:hidden}
-.momento{position:absolute;left:var(--lato);top:50%;width:min(38vw,470px);display:grid;gap:18px;transform:translateY(-50%);opacity:0;will-change:transform,opacity;text-shadow:0 2px 22px #000}
-.momento p{font-weight:300;font-size:20px;color:#e3dac7}
-.momento h3{font-size:clamp(32px,3.8vw,52px);line-height:1.06;font-weight:600}
-html:not(.tre) #boss,html:not(.tre) #boss .fermo{height:auto}
-html:not(.tre) #boss .fermo{position:static;padding-block:90px;display:grid;gap:44px}
-html:not(.tre) .momento{position:static;opacity:1;transform:none;width:auto;max-width:36em}
+.momento{position:absolute;left:var(--lato);top:47%;width:min(37vw,30rem);display:grid;gap:1rem;transform:translateY(-50%);visibility:hidden;text-shadow:0 2px 1.375rem #000;transition:visibility 0s .3s}
+.momento>*{opacity:0;transform:translate3d(0,2.125rem,0);transition:opacity .28s ease-in,transform .3s ease-in}
+.momento.prima>*{transform:translate3d(0,-1.625rem,0)}
+.momento.qui{visibility:visible;transition-delay:0s}
+.momento.qui>*{opacity:1;transform:none;transition:opacity .9s var(--esci),transform 1.1s var(--esci);transition-delay:calc(.16s + var(--n,0)*75ms)}
+.momento>:nth-child(2){--n:1}.momento>:nth-child(3){--n:2}.momento>:nth-child(4){--n:3}.momento>:nth-child(5){--n:4}
+.momento p{font-weight:300;font-size:1.25rem;color:#e3dac7}
+.momento h3{font-size:clamp(2.375rem,4.7vw,4.125rem);line-height:1.02;font-weight:600;text-wrap:balance}
+.momento .dove{font-size:1.1875rem;font-weight:400;color:var(--gold);margin-top:-.375rem}
+.momento .debole{border-left:3px solid var(--red);padding-left:1rem;font-size:1.125rem;color:var(--ink)}.momento .debole b{display:block;font-weight:500;color:#ff8d7a}
+.ritratto{display:none}
+#fila{position:absolute;left:var(--lato);right:var(--lato);bottom:clamp(1.125rem,4.4vh,2.5rem);display:flex;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+#fila.si{opacity:1;visibility:visible}
+#fila::before,#fila::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--line)}
+#fila::after{background:var(--red);transform-origin:left;transform:scaleX(var(--p,0))}
+#fila button{flex:1 1 0;padding:.875rem .375rem .5rem 0;background:none;border:0;font-size:1rem;line-height:1.2;text-align:left;opacity:.6;transition:opacity .3s;text-shadow:0 1px .625rem #000}
+#fila button:hover,#fila button[aria-current=true]{opacity:1}
+html:not(.tre) #boss,html:not(.tre) #boss .fermo{height:auto}html:not(.tre) #fila{display:none}
+html:not(.tre) #boss .fermo{position:static;padding-block:5.625rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20.625rem),1fr));gap:3.25rem 2.5rem}
+html:not(.tre) .momento,html:not(.tre) .momento>*{position:static;opacity:1;visibility:visible;transform:none;width:auto;align-content:start}html:not(.tre) .momento:first-child{grid-column:1/-1;max-width:40em}html:not(.tre) .momento h3{font-size:2.125rem}
+html:not(.tre) .ritratto{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:.75rem;background:#0c0d13}
 
 /* armi */
-#armi{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto minmax(170px,1fr) auto auto;gap:clamp(6px,1.9vh,14px);padding:clamp(78px,14vh,110px) var(--lato) clamp(18px,7vh,60px)}
-#armi header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 40px}
-#armi header p{max-width:30em;font-weight:300}
-#palco{position:relative;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+#armi{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto minmax(9.375rem,1fr) auto auto auto;gap:clamp(.375rem,1.6vh,.875rem);padding:clamp(4.625rem,12vh,6.5rem) var(--lato) clamp(1rem,4.5vh,2.75rem)}
+#armi header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:.75rem 2.5rem}
+#armi header p{max-width:31em;font-weight:300}
+#palco{position:relative;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;border-radius:.75rem}
 #palco:active{cursor:grabbing}
-#scheda{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:18px 36px;align-items:end;border-top:1px solid var(--line);padding-top:clamp(10px,2.6vh,22px)}
-#scheda b{display:block;font-weight:600;font-size:clamp(28px,min(4vw,7vh),54px);line-height:1.05}
-#scheda dt{font-size:16px;opacity:.7}#scheda dd{font-size:clamp(24px,2.5vw,36px);font-weight:500;line-height:1.15;font-variant-numeric:tabular-nums}
+#scheda{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,1.3fr);gap:.875rem 2.25rem;align-items:end;border-top:1px solid var(--line);padding-top:clamp(.625rem,2vh,1.125rem)}
+#scheda b{display:block;font-weight:600;font-size:clamp(1.75rem,min(3.7vw,6.4vh),3.125rem);line-height:1.05}
+#a-tipo{display:block;min-height:1.45em;line-height:1.45}
+#scheda dt{font-size:1rem;opacity:.7}#scheda dd{font-size:clamp(1.25rem,2vw,1.8125rem);font-weight:500;line-height:1.2;font-variant-numeric:tabular-nums}
 #scheda dl{display:contents}
 #scheda dd{color:var(--gold)}
-#scheda .cambia{animation:cambia .55s var(--esci)}
-@keyframes cambia{from{opacity:0;transform:translateY(14px)}}
-#scelta{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--lato)*-1);padding:8px var(--lato)}
+#scheda .cambia{animation:cambia .6s var(--esci) both}
+@keyframes cambia{from{opacity:0;transform:translate3d(0,1rem,0)}}
+#gruppi{display:flex;flex-wrap:wrap;gap:4px 1.625rem;margin-top:2px}
+#gruppi button{position:relative;min-height:2.75rem;padding:.375rem 0;background:none;border:0;font-size:1.125rem;font-weight:500;opacity:.62;transition:opacity .25s}
+#gruppi button::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--esci)}
+#gruppi button:hover,#gruppi button[aria-pressed=true]{opacity:1}#gruppi button[aria-pressed=true]::after{transform:none}
+#scelta{display:flex;gap:.5rem;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--lato)*-1);padding:4px var(--lato);overscroll-behavior-x:contain}
 #scelta::-webkit-scrollbar{display:none}
-#scelta button{position:relative;flex:1 0 auto;min-height:52px;padding:8px 18px;background:rgba(239,230,210,.05);border:0;border-radius:8px;font-size:17px;white-space:nowrap;transition:background .25s,color .25s}
-#scelta button:hover{background:rgba(239,230,210,.12)}
-#scelta button[aria-pressed=true]{background:var(--red);color:#fff}
-html:not(.tre) #armi{min-height:0;grid-template-rows:auto auto auto}html:not(.tre) #palco{display:none}
+#scelta button{position:relative;flex:1 0 7.375rem;max-width:11.875rem;padding:.5rem .5rem .5625rem;display:grid;justify-items:center;gap:3px;background:rgba(239,230,210,.05);border:0;border-radius:.5rem;font-size:.9375rem;line-height:1.25;white-space:nowrap;transition:background .25s;animation:cambia .5s var(--esci) both;animation-delay:calc(var(--i)*22ms)}
+#scelta i{width:7rem;height:2.75rem;max-width:100%;background:url(foto/armi.webp) no-repeat;background-size:42rem 13.75rem;opacity:.72;transition:opacity .25s,transform .4s var(--esci)}
+#scelta button:hover{background:rgba(239,230,210,.11)}#scelta button:hover i{transform:scale(1.06)}
+#scelta button[aria-pressed=true]{background:var(--red)}#scelta button[aria-pressed=true] i,#scelta button:hover i{opacity:1}
+.con3d{font-style:normal}.dito{display:none}@media(hover:none) and (pointer:coarse){.dito{display:inline}.mouse{display:none}}html:not(.tre) .con3d{display:none}
+html:not(.tre) #armi{min-height:0;grid-template-rows:none}html:not(.tre) #palco{display:none}
 
-/* mappe */
-#mappe{background:linear-gradient(transparent,var(--notte) 16vh,var(--notte) calc(100% - 16vh),transparent);padding:16vh 0 18vh;overflow:hidden}
-#mappe header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 40px;padding:0 var(--lato);margin-bottom:34px}
-#mappe header p{max-width:34em;font-weight:300}
-.frecce{display:flex;gap:8px}
-.frecce button{width:54px;height:54px;border-radius:50%;border:1px solid var(--line);background:rgba(239,230,210,.05);display:grid;place-items:center;transition:background .25s,transform .3s var(--esci),opacity .25s}
-.frecce button:hover{background:var(--red);transform:scale(1.07)}.frecce button:disabled{opacity:.3;pointer-events:none}
-.frecce svg{width:22px;height:22px}
-#rullo{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 var(--lato);scroll-padding:0 var(--lato);overscroll-behavior-x:contain;cursor:grab}
-#rullo::-webkit-scrollbar{display:none}
-.con3d{font-style:normal}html:not(.tre) .con3d{display:none}
-#rullo figure{position:relative;flex:0 0 max(min(80vw,480px),min(80vw,1080px,calc((100vh - 270px)*1.7778)));scroll-snap-align:center;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0c0d13;transform:translateZ(0)}
-#rullo img{position:absolute;inset:0;left:-7%;width:114%;max-width:none;height:100%;object-fit:cover;will-change:transform;opacity:0;transition:opacity .7s}#rullo img.si{opacity:1}#rullo.preso{scroll-snap-type:none;cursor:grabbing;user-select:none;-webkit-user-select:none}
-#rullo figure::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(3,3,6,.88),rgba(3,3,6,.35) 28%,transparent 52%)}
-#rullo figcaption{position:absolute;z-index:1;left:clamp(18px,3vw,40px);right:clamp(18px,3vw,40px);bottom:clamp(16px,2.6vw,34px);display:grid;gap:4px;will-change:transform,opacity}
-#rullo b{font-size:clamp(28px,3.8vw,54px);line-height:1.05;font-weight:600}
-#rullo figcaption>span{font-weight:300;font-size:clamp(16px,1.4vw,20px);line-height:1.4;max-width:36em}
+/* mappe: una foto grande per volta. Le foto si spostano solo con transform, le muove lo script qui sotto */
+#mappe{background:var(--notte)}
+#quadro{position:relative;height:100vh;height:100svh;min-height:37.5rem;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}#quadro.preso{cursor:grabbing}#quadro:focus-visible{outline-offset:-.375rem}
+#quadro figure{position:absolute;inset:0;overflow:hidden;visibility:hidden;will-change:transform}
+#quadro figure div{position:absolute;inset:0 -2.5%;will-change:transform}
+#quadro figure img{width:100%;height:100%;object-fit:cover}
+#quadro::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(4,4,8,.94),rgba(4,4,8,.60) 20%,rgba(4,4,8,.26) 42%,rgba(4,4,8,0) 62%,rgba(4,4,8,.30) 88%,var(--notte)),linear-gradient(to right,rgba(4,4,8,.42),transparent 45%);pointer-events:none}
+#quadro>*{z-index:0}
+#mappe h2{position:absolute;z-index:2;left:var(--lato);top:clamp(5rem,12.5vh,7.5rem);font-size:clamp(1.75rem,3vw,2.5rem);text-shadow:0 2px 1.125rem rgba(0,0,0,.7)}
+#didascalia{position:absolute;z-index:2;left:var(--lato);right:var(--lato);bottom:clamp(8rem,20vh,11rem);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:end;gap:1rem 3.75rem}
+#didascalia h3{font-size:clamp(2.875rem,7.4vw,7rem);line-height:.98;font-weight:600;text-shadow:0 4px 2.5rem rgba(0,0,0,.55)}
+#didascalia p{font-weight:300;font-size:clamp(1.0625rem,1.45vw,1.3125rem);line-height:1.45;max-width:32em;margin-top:.75rem}
+#didascalia ul{display:grid;gap:2px;justify-self:end;width:min(100%,26.875rem);background:rgba(5,6,10,.58);border-radius:.875rem;padding:.25rem 1.125rem}#didascalia li:first-child{border-top:0}
+#didascalia li{text-shadow:0 1px 10px #000,0 0 3px rgba(0,0,0,.8);display:flex;justify-content:space-between;align-items:center;gap:1.25rem;border-top:1px solid var(--line);font-size:1.0625rem;min-height:2.875rem}#didascalia li>span{opacity:.72;font-weight:300}
+#didascalia li button,#didascalia li b{font-weight:500;background:none;border:0;padding:.625rem 0;text-align:right}
+#didascalia li button{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:5px;transition:color .2s}#didascalia li button:hover{color:var(--gold)}
+#didascalia .riga{transition:opacity .22s ease-in,transform .25s ease-in}
+#didascalia.via .riga{opacity:0;transform:translate3d(calc(var(--v,1)*-1.375rem),0,0)}
+#didascalia.entra2 .riga{opacity:0;transform:translate3d(calc(var(--v,1)*2.875rem),0,0);transition:none}
+#didascalia:not(.via):not(.entra2) .riga{transition:opacity .8s var(--esci),transform 1s var(--esci);transition-delay:calc(var(--n,0)*70ms)}
+#miniature{position:absolute;z-index:2;left:0;right:0;bottom:0;display:flex;gap:.625rem;padding:.625rem var(--lato) clamp(1rem,3.4vh,1.875rem);overflow-x:auto;scrollbar-width:none;cursor:auto;overscroll-behavior-x:contain}#miniature::-webkit-scrollbar{display:none}
+#miniature button{position:relative;flex:1 0 6.5rem;height:clamp(3.625rem,9.6vh,5.25rem);padding:0;border:0;border-radius:.5rem;overflow:hidden;background:#0c0d13;text-align:left}
+#miniature img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;transition:opacity .35s,transform .7s var(--esci)}
+#miniature button::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(4,4,8,.85),transparent 75%);box-shadow:inset 0 0 0 0 var(--red);border-radius:.5rem;transition:box-shadow .3s}
+#miniature span{position:absolute;z-index:1;left:.5625rem;right:.375rem;bottom:5px;font-size:.9375rem;line-height:1.2;white-space:nowrap}
+#miniature button:hover img{opacity:.9;transform:scale(1.06)}#miniature button[aria-pressed=true] img{opacity:1}#miniature button[aria-pressed=true]::after{box-shadow:inset 0 0 0 3px var(--red)}
+
+/* insieme */
+#insieme{background:linear-gradient(var(--notte) calc(100% - 26vh),transparent);padding:15vh var(--lato) 24vh}
+#insieme .dentro{max-width:87.5rem;margin:0 auto;display:grid;gap:clamp(4.375rem,12vh,7.5rem)}
+.coppia{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1.875rem clamp(1.875rem,5vw,5rem);align-items:center}.coppia.gira{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.gira figure{order:-1}
+.coppia>div{display:grid;gap:1.125rem}.coppia p{font-weight:300}
+.coppia h3{font-size:clamp(1.75rem,3vw,2.625rem);line-height:1.1;font-weight:600}
+.coppia figure{position:relative;border-radius:.875rem;overflow:hidden;aspect-ratio:16/10;background:#0c0d13}
+.coppia figure img{position:absolute;left:0;top:-6%;width:100%;height:112%;object-fit:cover;will-change:transform}
+.chi{display:grid;gap:0}.chi li{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:4px 1.125rem;padding:.75rem 0;border-top:1px solid var(--line);font-weight:300;line-height:1.4}.chi b{font-weight:500;color:var(--gold)}
 
 /* scaricare e installare */
 #installa{padding:16vh var(--lato) 0;min-height:150vh;min-height:150svh;display:flex;flex-direction:column}
-#installa .dentro{width:100%;max-width:1240px;margin:0 auto;display:grid;gap:48px}
-#installa .testa{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:26px 50px}
-.passi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.passi li{background:rgba(9,8,13,.88);border-radius:14px;padding:26px 26px 28px;display:grid;gap:12px;align-content:start;transition:transform .5s var(--esci),background .4s}
-.passi li:hover{transform:translateY(-6px);background:rgba(24,12,15,.85)}
-.passi svg{width:44px;height:44px;color:var(--gold)}
-.passi p{font-weight:300;font-size:18px}
-.avviso{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px 40px;background:rgba(9,8,13,.88);border-radius:14px;padding:28px 26px}
-.avviso div{display:grid;gap:12px;font-weight:300;max-width:62ch}
+#installa .dentro{width:100%;max-width:87.5rem;margin:0 auto;display:grid;gap:3rem}
+#installa .testa{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.625rem 3.125rem}
+.passi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+.passi li{background:rgba(9,8,13,.88);border-radius:.875rem;padding:1.625rem 1.625rem 1.75rem;display:grid;gap:.75rem;align-content:start;transition:transform .5s var(--esci),background .4s}
+.passi li:hover{transform:translateY(-.375rem);background:rgba(24,12,15,.85)}
+.passi svg{width:2.75rem;height:2.75rem;color:var(--gold)}
+.passi p{font-weight:300;font-size:1.125rem}
+.avviso{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:.875rem 2.5rem;background:rgba(9,8,13,.88);border-radius:.875rem;padding:1.75rem 1.625rem}
+.avviso div{display:grid;gap:.75rem;font-weight:300;max-width:62ch}
 .avviso h3{color:var(--gold)}
-#unreal h3 small{display:block;margin-top:6px;font-size:16px;font-weight:300;opacity:.7}#unreal .scarica{justify-content:flex-start;margin-top:6px}#unreal ol{list-style:decimal;padding-left:1.3em;line-height:1.75}
-#impronta{font-size:16px;margin-top:4px}#crediti{font-size:14px;opacity:.5;margin-top:-10px}#crediti p{font-size:14px}summary{cursor:pointer;width:fit-content;padding:8px 0}
-code{display:block;margin:4px 0 0;font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
-footer{margin-top:auto;padding:88vh 0 38px;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:18px 40px;font-weight:300;font-size:16px;text-shadow:0 1px 10px #000}
-footer>a:last-child{justify-self:end;text-decoration-thickness:1px;text-underline-offset:4px;padding:10px 0}footer>span{padding:10px 0}
-html:not(.tre):not(.attesa) #inizio{height:100vh;height:100svh}html:not(.tre) body{background:var(--notte) radial-gradient(120vw 900px at 50% -120px,#3a0a0c,rgba(5,6,10,0) 62%) no-repeat}html:not(.tre) footer{padding-top:70px}html:not(.tre) #installa{min-height:0}
+#unreal h3 small{display:block;margin-top:.375rem;font-size:1rem;font-weight:300;opacity:.7}#unreal .scarica{justify-content:flex-start;margin-top:.375rem}#unreal ol{list-style:decimal;padding-left:1.3em;line-height:1.75}
+#impronta{font-size:1rem;margin-top:4px}#crediti{font-size:.875rem;opacity:.5;margin-top:-.625rem}#crediti p{font-size:.875rem}summary{cursor:pointer;width:fit-content;padding:.5rem 0}
+code{display:block;margin:4px 0 0;font:.875rem/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+footer{margin-top:auto;padding:88vh 0 2.375rem;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:1.125rem 2.5rem;font-weight:300;font-size:1rem;text-shadow:0 1px .625rem #000}
+footer>a:last-child{justify-self:end;text-decoration-thickness:1px;text-underline-offset:4px;padding:.625rem 0}footer>span{padding:.625rem 0}
+html:not(.tre):not(.attesa) #inizio{height:100vh;height:100svh}html:not(.tre) body{background:var(--notte) radial-gradient(120vw 56.25rem at 50% -7.5rem,#3a0a0c,rgba(5,6,10,0) 62%) no-repeat}html:not(.tre) footer{padding-top:4.375rem}html:not(.tre) #installa{min-height:0}
 
 /* le cose che entrano mentre si scorre */
-.tre .entra{opacity:0;transform:translateY(38px);transition:opacity .9s var(--esci),transform 1.1s var(--esci);transition-delay:calc(var(--r,0)*90ms)}
+.tre .entra{opacity:0;transform:translate3d(0,2.375rem,0);transition:opacity .9s var(--esci),transform 1.1s var(--esci);transition-delay:calc(var(--r,0)*90ms)}
 .tre .entra.vista{opacity:1;transform:none}
-.passi li.entra.vista:hover{transform:translateY(-6px);transition-duration:.4s;transition-delay:0s}
+.passi li.entra.vista:hover{transform:translate3d(0,-.375rem,0);transition-duration:.4s;transition-delay:0s}
 
+@media(max-width:1120px) and (min-width:901px){#casa span{display:none}#barra{gap:.75rem}#barra nav a{padding-inline:.5625rem}}
+@media(max-width:1180px){#a-tipo{min-height:2.9em}#fila button{font-size:0;padding:.75rem 3px .75rem 0;min-height:2.25rem}}
 @media(max-width:900px){
-  #barra nav,#suono span{display:none!important}#suono{margin-left:auto;padding:0 10px}html:not(.tre) #lingua{margin-left:auto}#barra{gap:14px;padding-block:10px}
+  #barra nav,#suono span{display:none!important}#suono{margin-left:auto;padding:0 .625rem}html:not(.tre) #lingua{margin-left:auto}#barra{gap:.875rem;padding-block:.625rem}
   #casa span{display:none}
-  .momento::before{content:"";position:absolute;z-index:-1;inset:-90px calc(var(--lato)*-1) -60vh;background:linear-gradient(transparent,rgba(4,5,9,.82) 130px,rgba(4,5,9,.94) 260px)}.momento{top:auto;bottom:7vh;transform:none;width:auto;right:var(--lato);gap:10px}.momento p{font-size:18px}
-  #scheda{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 18px}#scheda>div:first-child{grid-column:1/-1}
-  .passi,.avviso{grid-template-columns:minmax(0,1fr)}
+  .tre .momento::before{content:"";position:absolute;z-index:-1;inset:-5.625rem calc(var(--lato)*-1) -60vh;background:linear-gradient(transparent,rgba(4,5,9,.8) 7.5rem,rgba(4,5,9,.94) 15rem);opacity:0;transition:opacity .4s}.tre .momento.qui::before{opacity:1}
+  .momento{top:auto;bottom:max(4rem,9vh);transform:none;width:auto;right:var(--lato);gap:.5625rem}.momento p{font-size:1.0625rem;line-height:1.45}.momento .debole{font-size:1rem}.momento h3{font-size:clamp(2.125rem,9vw,3rem)}
+  #scheda{grid-template-columns:.8fr .8fr 1.4fr;gap:.625rem 1.125rem}#scheda>div:first-child{grid-column:1/-1}
+  .passi,.avviso,.coppia,.coppia.gira{grid-template-columns:minmax(0,1fr)}.gira figure{order:0}
+  #didascalia{grid-template-columns:minmax(0,1fr);bottom:clamp(7rem,16vh,9.375rem)}#didascalia ul{justify-self:stretch;width:auto}#didascalia h3{font-size:clamp(2.625rem,12.5vw,5rem)}#didascalia li{min-height:2.75rem;font-size:1rem}
 }
-@media(max-width:900px) and (orientation:portrait){#rullo figure{flex-basis:min(86vw,calc((100vh - 290px)*.8));aspect-ratio:4/5}#rullo img{left:-12%;width:124%}}
 @media(max-width:560px){
-  body{font-size:17px}.btn{width:100%;padding-inline:14px}#presto{width:auto}
+  body{font-size:1.0625rem}.btn{width:100%;padding-inline:.875rem}#presto{width:auto}
   footer{grid-template-columns:1fr 1fr}footer .btn{grid-column:1/-1;grid-row:1}
-  .scarica{width:100%;text-align:center;flex-direction:column;gap:14px}#inizio h1{top:36%}#installa .testa .scarica{align-items:stretch}
-  #armi{padding-top:90px}#armi header{gap:8px}
+  .scarica{width:100%;text-align:center;flex-direction:column;gap:.875rem}#inizio h1{top:36%}#installa .testa .scarica{align-items:stretch}
+  #armi{padding-top:5.25rem}#armi header{gap:.375rem}#armi header p{font-size:1rem;line-height:1.4}#gruppi{gap:0 1.125rem}#gruppi button{font-size:1rem}
+  .chi li{grid-template-columns:minmax(0,1fr)}
 }
-@media(max-height:560px) and (min-width:561px){#invito{gap:12px}#invito>p{display:none}}
-html.quieto{scroll-behavior:auto}.quieto *,.quieto *::before,.quieto *::after{animation:none!important;transition:none!important}.quieto.tre .entra{opacity:1;transform:none}.quieto #inizio{height:100svh}
+@media(max-height:560px) and (min-width:561px){#invito{gap:.75rem}#invito>p{display:none}.momento{gap:.5rem;top:44%}.momento p{font-size:1rem;line-height:1.35}#didascalia p{display:none}#didascalia h3{font-size:2.75rem}}
+.quieto *,.quieto *::before,.quieto *::after{animation:none!important;transition:none!important}.quieto.tre .entra{opacity:1;transform:none}.quieto #inizio{height:100svh}
+/* frecce delle mappe */
+#mappe .frecce{position:absolute;z-index:2;right:var(--lato);top:clamp(4.75rem,11.6vh,7rem);display:flex;gap:.5rem}
+.frecce button{width:3.25rem;height:3.25rem;border-radius:50%;border:1px solid rgba(239,230,210,.3);background:rgba(6,6,10,.5);display:grid;place-items:center;transition:background .25s,transform .3s var(--esci)}
+.frecce button:hover{background:var(--red);transform:scale(1.07)}
+.frecce svg{width:1.375rem;height:1.375rem}
 </style>
 </head>
 <body>
@@ -182,9 +242,10 @@ html.quieto{scroll-behavior:auto}.quieto *,.quieto *::before,.quieto *::after{an
 <header id="barra">
   <a id="casa" href="#inizio"><img src="luna.png" width="68" height="68" alt=""><span>The Last Night</span></a>
   <nav class="sposta" aria-label="The Last Night">
-    <a href="#boss" data-s="boss"><span lang="it">Il boss</span><span lang="en">The boss</span></a>
+    <a href="#boss" data-s="boss"><span lang="it">Boss</span><span lang="en">Bosses</span></a>
     <a href="#armi" data-s="armi"><span lang="it">Armi</span><span lang="en">Weapons</span></a>
     <a href="#mappe" data-s="mappe"><span lang="it">Mappe</span><span lang="en">Maps</span></a>
+    <a href="#insieme" data-s="insieme"><span lang="it">Insieme</span><span lang="en">Together</span></a>
     <a href="#installa" data-s="installa"><span lang="it">Come si installa</span><span lang="en">How to install</span></a>
   </nav>
   <button id="suono" class="sposta" aria-pressed="false" aria-label="Suoni / Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path class="si" d="M15.500 9a4.200 4.200 0 0 1 0 6"/><path class="si" d="M18.200 6.300a8 8 0 0 1 0 11.400"/><path class="no" d="M16 9.500l5 5m0-5-5 5"/></svg><span lang="it">Suoni</span><span lang="en">Sound</span></button>
@@ -196,7 +257,7 @@ html.quieto{scroll-behavior:auto}.quieto *,.quieto *::before,.quieto *::after{an
     <div class="fermo">
       <h1><img src="logo.webp" width="1600" height="268" alt="The Last Night"></h1>
       <div id="invito">
-        <p><span lang="it">Sparatutto in prima persona a ondate di zombie per PC. Da solo o in quattro: ripara le finestre, compra le armi e resisti il più a lungo possibile.</span><span lang="en">A first-person zombie wave shooter for PC. Alone or in a team of four: board up the windows, buy weapons and hold out as long as you can.</span></p>
+        <p><span lang="it">Sparatutto in prima persona a ondate di zombie per PC. Nove mappe, un boss ogni 10 round, ventotto armi. Da solo o in quattro: ripara le finestre e resisti il più a lungo possibile.</span><span lang="en">A first-person zombie wave shooter for PC. Nine maps, a boss every 10 rounds, twenty-eight weapons. Alone or in a team of four: board up the windows and hold out as long as you can.</span></p>
         <div class="scarica">
           <a class="btn" id="scarica" data-scarica href="https://github.com/campaniaest/the-last-night/releases/latest/download/TheLastNight.exe" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="giu" d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 21h16"/></svg><span lang="it">Scarica per Windows</span><span lang="en">Download for Windows</span></a>
           <div><p class="num" hidden></p><p class="info">TheLastNight.exe</p></div>
@@ -208,27 +269,17 @@ html.quieto{scroll-behavior:auto}.quieto *,.quieto *::before,.quieto *::after{an
 
   <section id="boss">
     <div class="fermo">
-      <div class="momento">
-        <h2><span lang="it">Il Palombaro</span><span lang="en">The Drowned Diver</span></h2>
-        <p><span lang="it">Ogni 7-10 round suona una campana e lui risale da una pozza d'acqua nera. Un'ancora al posto della mano destra, un lanciarpione e un getto di vapore sul braccio sinistro.</span><span lang="en">Every 7 to 10 rounds a bell tolls and it rises from a pool of black water. An anchor instead of its right hand, a harpoon launcher and a steam jet on its left arm.</span></p>
-      </div>
-      <div class="momento">
-        <h3><span lang="it">Mira all'oblò</span><span lang="en">Aim for the porthole</span></h3>
-        <p><span lang="it">La corazza ferma più di metà del danno. Rotto il vetro, la testa resta scoperta e lui rimane stordito.</span><span lang="en">Its armor stops more than half the damage. Break the glass and its head is exposed, and it is left stunned.</span></p>
-      </div>
-      <div class="momento">
-        <h3><span lang="it">Poi giragli dietro</span><span lang="en">Then get behind it</span></h3>
-        <p><span lang="it">Le bombole sulla schiena sono l'altro punto debole. Falle scoppiare e non userà più il vapore. Chi lo batte prende 1000 punti e le Munizioni al massimo.</span><span lang="en">The tanks on its back are the other weak point. Blow them up and it can't use steam any more. Beat it for 1000 points each and Max Ammo.</span></p>
-      </div>
+      <div id="sfilata" style="display:contents"></div>
+      <div id="fila" role="group" aria-label="Boss"></div>
     </div>
   </section>
 
   <section id="armi">
     <header>
-      <h2><span lang="it">Diciannove armi</span><span lang="en">Nineteen weapons</span></h2>
-      <p><span lang="it">Si comprano dai muri o escono dalla cassa misteriosa. Eccone otto<i class="con3d">: trascina per girarle, clicca per sparare</i>.</span><span lang="en">Buy them off the walls or pull them from the mystery box. Here are eight<i class="con3d">: drag to turn them, click to fire</i>.</span></p>
+      <h2><span lang="it">Ventotto armi</span><span lang="en">Twenty-eight weapons</span></h2>
+      <p><span lang="it">Si comprano dai muri, escono dalla cassa misteriosa o si costruiscono con i pezzi nascosti nelle mappe<i class="con3d">. Trascina per girarle, <span class="mouse">clicca</span><span class="dito">tocca</span> per sparare</i>.</span><span lang="en">Buy them off the walls, pull them from the mystery crate or build them from parts hidden in the maps<i class="con3d">. Drag to turn them, <span class="mouse">click</span><span class="dito">tap</span> to fire</i>.</span></p>
     </header>
-    <div id="palco"></div>
+    <div id="palco" tabindex="0" role="group" aria-label="Arma / Weapon"></div>
     <div id="scheda" aria-live="polite">
       <div><b id="a-nome"></b><span id="a-tipo"></span></div>
       <dl>
@@ -237,16 +288,49 @@ html.quieto{scroll-behavior:auto}.quieto *,.quieto *::before,.quieto *::after{an
         <div><dt><span lang="it">Si trova</span><span lang="en">Found</span></dt><dd id="a-dove"></dd></div>
       </dl>
     </div>
+    <div id="gruppi" role="group" aria-label="Tipi di armi / Weapon types"></div>
     <div id="scelta" role="group" aria-label="Armi / Weapons"></div>
   </section>
 
   <section id="mappe">
-    <header>
-      <div><h2><span lang="it">Nove mappe</span><span lang="en">Nine maps</span></h2>
-      <p style="margin-top:12px"><span lang="it">Da un forte in rovina a una nave in tempesta. Porte da aprire, zone nuove, segreti da trovare.</span><span lang="en">From a ruined fort to a ship in a storm. Doors to open, new areas, secrets to find.</span></p></div>
-      <div class="frecce"><button id="prima" aria-label="Mappa precedente / Previous map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button id="dopo" aria-label="Mappa successiva / Next map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
-    </header>
-    <div id="rullo" tabindex="0" role="region" aria-label="Mappe / Maps"></div>
+    <div id="quadro" tabindex="0" role="region" aria-label="Mappe / Maps">
+      <h2><span lang="it">Nove mappe</span><span lang="en">Nine maps</span></h2>
+      <div id="didascalia" aria-live="polite">
+        <div><h3 class="riga" id="q-nome"></h3><p class="riga" id="q-dice" style="--n:1"></p></div>
+        <ul>
+          <li class="riga" style="--n:2"><span lang="it">Il suo boss</span><span lang="en">Its boss</span><button id="q-boss"></button></li>
+          <li class="riga" style="--n:3"><span lang="it">Arma segreta</span><span lang="en">Secret weapon</span><button id="q-arma"></button></li>
+          <li class="riga" style="--n:4"><span lang="it">Zone</span><span lang="en">Areas</span><b id="q-zone"></b></li>
+        </ul>
+      </div>
+      <div class="frecce"><button id="prima" aria-label="Mappa precedente / Previous map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="dopo" aria-label="Mappa successiva / Next map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      <div id="miniature" role="group" aria-label="Scegli la mappa / Choose a map"></div>
+    </div>
+  </section>
+
+  <section id="insieme">
+    <div class="dentro">
+      <div class="coppia">
+        <div>
+          <h2 class="entra"><span lang="it">Da solo o in quattro</span><span lang="en">Alone or in a team of four</span></h2>
+          <p class="entra" style="--r:1"><span lang="it">Crea una partita e dai il codice agli amici, oppure entra in una aperta. Se chi ospita esce, un altro prende il suo posto e si continua dallo stesso round.</span><span lang="en">Start a game and give your friends the code, or join an open one. If the host leaves, someone else takes over and you carry on from the same round.</span></p>
+          <ul class="chi entra" style="--r:2">
+            <li><b><span lang="it">Elia, il medico</span><span lang="en">Elia, the Medic</span></b><span><span lang="it">Rialza i compagni più in fretta e cura chi gli sta vicino.</span><span lang="en">Revives teammates faster and heals whoever is close.</span></span></li>
+            <li><b><span lang="it">Ettore, il fabbro</span><span lang="en">Ettore, the Blacksmith</span></b><span><span lang="it">Inchioda le assi più in fretta e rimette nuove le finestre.</span><span lang="en">Boards up faster and makes the windows good as new.</span></span></li>
+            <li><b><span lang="it">Nives, la cacciatrice</span><span lang="en">Nives, the Hunter</span></b><span><span lang="it">Ricarica più in fretta e fa vedere gli zombie attraverso i muri.</span><span lang="en">Reloads faster and lets the team see zombies through walls.</span></span></li>
+            <li><b><span lang="it">Tano, il contrabbandiere</span><span lang="en">Tano, the Smuggler</span></b><span><span lang="it">Paga meno porte e cassa, e sparisce nel fumo.</span><span lang="en">Pays less for doors and the crate, and vanishes in smoke.</span></span></li>
+          </ul>
+        </div>
+        <figure class="entra" style="--r:1"><img data-para src="foto/squadra-p.webp" srcset="foto/squadra-p.webp 960w, foto/squadra.webp 2400w" sizes="(max-width:900px) 105vw, 60vw" width="2400" height="1350" loading="lazy" decoding="async" alt=""></figure>
+      </div>
+      <div class="coppia gira">
+        <div>
+          <h3 class="entra"><span lang="it">Fra una partita e l'altra c'è il rifugio</span><span lang="en">Between games there is the shelter</span></h3>
+          <p class="entra" style="--r:1"><span lang="it">Gli amici bussano alla porta. Si gioca a scacchi e a freccette, si creano le skin delle armi al banco, e quando si è pronti si vota la mappa.</span><span lang="en">Friends knock on your door. Play chess and darts, make weapon skins at the workbench, and when everyone is ready, vote for the map.</span></p>
+        </div>
+        <figure class="entra"><img data-para src="foto/rifugio-p.webp" srcset="foto/rifugio-p.webp 960w, foto/rifugio.webp 2400w" sizes="(max-width:900px) 105vw, 60vw" width="2400" height="1350" loading="lazy" decoding="async" alt=""></figure>
+      </div>
+    </div>
   </section>
 
   <section id="installa">
@@ -293,43 +377,87 @@ html.quieto{scroll-behavior:auto}.quieto *,.quieto *::before,.quieto *::after{an
   </section>
 </main>
 <script>
-/* lingua, numero della versione e testi: funziona anche se la scena 3D non parte */
+/* lingua, dati e testi: funziona anche se la scena 3D non parte */
 (function () {
-  var $ = function (i) { return document.getElementById(i); }, tutti = function (s) { return [].slice.call(document.querySelectorAll(s)); }, V = null, D = {}, U = null, q = /[?&]l=(it|en)\b/.exec(location.search);
-  var P = window.PAGINA = { lingua: q ? q[1] : /^it\b/i.test(navigator.language || '') ? 'it' : 'en', arma: 0 };
-  // nome, tipo, danno, colpi, dove si trova: dalla Scheda del gioco
+  var $ = function (i) { return document.getElementById(i); }, tutti = function (s) { return [].slice.call(document.querySelectorAll(s)); }, V = null, D = {}, U = null, q = /[?&]l=(it|en)\b/.exec(location.search), fermo = document.documentElement.classList.contains('quieto');
+  var P = window.PAGINA = { lingua: q ? q[1] : /^it\b/i.test(navigator.language || '') ? 'it' : 'en', arma: 0, bossDa: .42, bossPasso: .62 }; // bossDa, bossPasso: a quante schermate comincia il primo boss, e quanto dura ognuno. L'altezza di #boss nel foglio di stile dipende da questi
+  var due = function (it, en) { return '<span lang="it">' + it + '</span><span lang="en">' + en + '</span>'; };
+  // le mappe: nome interno, nomi, descrizione, zone. Dalla Scheda del gioco
+  var mappe = P.mappe = [
+    ['forte', 'Il Forte', 'The Fort', 'Rovine di pietra sotto la luna piena, torce e nebbia.', 'Stone ruins under a full moon, torches and fog.', 4],
+    ['sanatorio', 'Sanatorio', 'Sanatorium', 'Un ospedale abbandonato, i neon che tremano, la pioggia fuori.', 'An abandoned hospital, flickering lights, rain outside.', 4],
+    ['stazione', 'Stazione', 'Rail Yard', 'Uno scalo merci sotto la pioggia, fra vagoni e lampioni.', 'A freight yard in the rain, among wagons and street lamps.', 4],
+    ['cimitero', 'Cimitero', 'Graveyard', 'Lapidi nella nebbia, una chiesa sventrata e la cripta sotto.', 'Headstones in the fog, a gutted church and the crypt below.', 4],
+    ['miniera', 'Miniera', 'The Mine', 'Gallerie nella roccia, lanterne a olio e carrelli.', 'Tunnels in the rock, oil lanterns and mine carts.', 4],
+    ['terme', 'Terme', 'Thermal Baths', 'Un albergo termale sotto la neve, le vasche che fumano ancora.', 'A spa hotel under the snow, its pools still steaming.', 6],
+    ['traghetto', 'Traghetto', 'The Ferry', 'Una nave alla deriva nella tempesta. Gli zombie salgono dalla fiancata.', 'A ship adrift in a storm. Zombies climb up its sides.', 6],
+    ['borgo', 'Il Borgo', 'The Hill Town', 'La sera della festa: la gente è scappata, le luci sono rimaste accese. È la mappa più grande.', 'The night of the town fair: everyone fled, the lights stayed on. It is the biggest map.', 8],
+    ['corsa', 'Treno in corsa', 'Runaway Train', 'Due treni lanciati nella notte. Si combatte fra i vagoni e sui tetti, e ogni tanto passa una trave bassa.', 'Two trains racing through the night. You fight in the cars and on the roofs, and now and then a low beam rushes past.', 6]
+  ];
+  var mappa = {}; mappe.forEach(function (m) { mappa[m[0]] = m; });
+  // i boss, nell'ordine della sfilata: nome interno, nomi, mappa, chi e', dove colpirlo
+  P.boss = [
+    ['palombaro', 'Il Palombaro', 'The Drowned Diver', 'traghetto', "Un affogato chiuso in uno scafandro di ferro: un'ancora al posto della mano e un arpione che ti tira verso di lui.", 'A drowned man sealed in an iron diving suit, with an anchor for a hand and a harpoon that drags you toward him.', "L'oblò del casco e le bombole sulla schiena.", 'The porthole on its helmet and the tanks on its back.'],
+    ['castellano', 'Il Castellano', 'The Castellan', 'forte', 'Cavallo, cavaliere e cancello sono rimasti una cosa sola. Suona il corno e parte al galoppo.', 'Horse, rider and castle gate have become one. He blows his horn and charges.', 'Il cuore del cavallo e le due catene. Il cancello sulla schiena para quasi tutto.', "The horse's heart and the two chains. The gate on his back blocks almost everything."],
+    ['primario', 'Il Primario', 'The Head Surgeon', 'sanatorio', 'Quattro braccia di ferro, un letto operatorio e una lampada al posto della testa. Ricuce gli zombie che hai appena ucciso.', 'Four iron arms, an operating table and a surgical lamp for a head. He stitches the zombies you just killed back together.', 'I sette fari della lampada. Rotti tutti, è cieco.', 'The seven lights of the lamp. Break them all and he is blind.'],
+    ['convoglio', 'Il Convoglio', 'The Convoy', 'stazione', "I passeggeri dell'ultimo treno adesso sono il treno: un capostazione e cinque vagoni che camminano.", 'The passengers of the last train are the train now: a stationmaster and five wagons that walk.', 'I quattro ganci fra i vagoni. Più lo accorci, più corre.', 'The four couplings between the wagons. The shorter it gets, the faster it runs.'],
+    ['corteo', 'Il Corteo', 'The Cortege', 'cimitero', 'Quattro portatori che non hanno mai trovato la fossa giusta. Quello nella bara ha perso la pazienza.', 'Four pallbearers who never found the right grave. The one in the coffin has lost his patience.', 'I portatori. Caduto il quarto esce lui, e si mira al coperchio aperto.', 'The bearers. When the fourth one falls he climbs out, and you aim for the open lid.'],
+    ['canarino', 'Il Canarino', 'The Canary', 'miniera', "Un gigante di carbone e travi, con un canarino vivo nel petto. Finché canta si respira. Quando tace c'è gas: non sparare.", 'A giant of coal and timber with a live canary in its chest. While it sings, the air is good. When it goes quiet there is gas: hold your fire.', 'I tre ganci che tengono la gabbia.', 'The three hooks that hold the cage.'],
+    ['ninfea', 'La Ninfea', 'The Water Lily', 'terme', "L'ultima ospite dell'albergo non è mai uscita dalla vasca. Quando si chiude a bocciolo i colpi rimbalzano.", 'The last guest of the hotel never left the pool. When she closes into a bud, bullets bounce off.', 'Gli stami dorati, solo quando è aperta.', 'The golden stamens, only while she is open.'],
+    ['baldoria', 'Re Baldoria', 'King Revel', 'borgo', 'Il gigante di cartapesta della festa: quattro metri e mezzo, una corona di razzi e quattro morti che lo portano a spalla.', 'The papier-mâché giant of the town fair: four and a half meters tall, a crown of fireworks and four dead men carrying him.', 'La faccia e i portatori sotto la gonna.', 'The face, and the bearers under the skirt.'],
+    ['macchinista', 'Il Macchinista', 'The Engine Driver', 'corsa', "Non ha mai frenato, e adesso la locomotiva è lui. È l'unico che non cammina: rotola.", 'He never hit the brakes, and now he is the locomotive. He is the only one that does not walk: he rolls.', 'Le due bielle delle ruote e il manometro sul petto.', 'The two connecting rods on the wheels and the pressure gauge on his chest.']
+  ].map(function (b) { return { id: b[0], it: b[1], en: b[2], mappa: b[3], chi: [b[4], b[5]], debole: [b[6], b[7]] }; });
+  $('sfilata').innerHTML = '<div class="momento"><h2>' + due('Nove boss', 'Nine bosses') + '</h2><p>' + due('Ne arriva uno ogni 10 round. Il primo è quello della mappa in cui giochi, poi gli altri, finché non li hai visti tutti.', 'One shows up every 10 rounds. The first belongs to the map you are playing, then come the others until you have seen them all.') + '</p><p>' + due('Chi lo batte prende 1000 punti e le Munizioni al massimo.', 'Beat it for 1000 points each and Max Ammo.') + '</p></div>' + P.boss.map(function (b) {
+    var m = mappa[b.mappa]; return '<article class="momento" id="b-' + b.id + '"><img class="ritratto" src="foto/boss_' + b.id + '.webp" width="800" height="600" loading="lazy" decoding="async" alt=""><h3>' + due(b.it, b.en) + '</h3><p class="dove">' + due(m[1], m[2]) + '</p><p>' + due(b.chi[0], b.chi[1]) + '</p><p class="debole"><b>' + due('Dove colpirlo'.replace('lo', b.id === 'ninfea' ? 'la' : 'lo'), 'Where to hit ' + (b.id === 'ninfea' ? 'her' : b.id === 'convoglio' || b.id === 'corteo' || b.id === 'canarino' || b.id === 'palombaro' ? 'it' : 'him')) + '</b>' + due(b.debole[0], b.debole[1]) + '</p></article>';
+  }).join(''); $('fila').innerHTML = P.boss.map(function (b, i) { return '<button data-b="' + i + '">' + due(b.it, b.en) + '</button>'; }).join('');
+  $('fila').onclick = function (e) { var b = e.target.closest('button'); if (b && P.alBoss) P.alBoss(+b.dataset.b); };
+
+  // le armi: nome interno, nomi, che cosa sono, danno, colpi, dove si trovano, gruppo. Dalla Scheda del gioco
+  var CASSA = ['Cassa misteriosa', 'Mystery crate'], muro = function (p) { return ['Muro, ' + p + ' punti', 'Wall, ' + p + ' points']; }, tre = function (m) { return [mappa[m][1] + ', tre pezzi', mappa[m][2] + ', three parts']; }, POWER = ['Power-up, 25 secondi', 'Power-up, 25 seconds'];
   P.armi = [
-    ['pistol', 'P-9 Ferro', 'P-9 Iron', 'Pistola', 'Pistol', '50', '8', "Dall'inizio", 'From the start'],
-    ['assault', 'Lince AR', 'Lynx AR', "Fucile d'assalto", 'Assault rifle', '98', '35', 'Muro, 1800 punti', 'Wall, 1800 points'],
-    ['shotgun', 'Pompa 12', 'Pump 12', 'Fucile a pompa', 'Pump shotgun', '70 × 8', '8', 'Muro, 1500 punti', 'Wall, 1500 points'],
-    ['sniper', 'Aquila', 'Eagle', 'Precisione con cannocchiale', 'Scoped sniper rifle', '800', '5', 'Cassa misteriosa', 'Mystery box'],
-    ['grandine', 'Grandine', 'Hailstorm', 'Mitragliatrice a sei canne rotanti', 'Six-barrel rotary machine gun', '62', '150', 'Cassa misteriosa', 'Mystery box'],
-    ['dardo', 'Dardo', 'Bolt', 'Balestra silenziosa, trapassa sei zombie', 'Silent crossbow, goes through six zombies', '2200', '1', 'Cassa misteriosa', 'Mystery box'],
-    ['ray', 'Raggio Lunare', 'Moonbeam', 'Prototipo, danno ad area', 'Prototype, area damage', '500', '20', 'Cassa misteriosa', 'Mystery box'],
-    ['tesla', 'Scintilla', 'Arc Spark', 'Prototipo, il fulmine salta fra sei zombie', 'Prototype, lightning chains across six zombies', '1400', '12', 'Cassa misteriosa', 'Mystery box']
-  ];
-  var mappe = [
-    ['forte', 'Il Forte', 'The Fort', 'Rovine di pietra sotto la luna piena, torce e nebbia.', 'Stone ruins under a full moon, torches and fog.'],
-    ['sanatorio', 'Sanatorio', 'Sanatorium', 'Un ospedale abbandonato, i neon che tremano, la pioggia fuori.', 'An abandoned hospital, flickering lights, rain outside.'],
-    ['stazione', 'Stazione', 'Rail Yard', 'Uno scalo merci sotto la pioggia, fra vagoni e lampioni.', 'A freight yard in the rain, among wagons and street lamps.'],
-    ['cimitero', 'Cimitero', 'Graveyard', 'Lapidi nella nebbia, una chiesa sventrata e la cripta sotto.', 'Headstones in the fog, a gutted church and the crypt below.'],
-    ['miniera', 'Miniera', 'The Mine', 'Gallerie nella roccia, lanterne a olio e carrelli.', 'Tunnels in the rock, oil lanterns and mine carts.'],
-    ['terme', 'Terme', 'Thermal Baths', 'Un albergo termale sotto la neve, le vasche che fumano ancora.', 'A spa hotel under the snow, its pools still steaming.'],
-    ['traghetto', 'Traghetto', 'The Ferry', 'Una nave alla deriva nella tempesta. Gli zombie salgono dalla fiancata.', 'A ship adrift in a storm. Zombies climb up its sides.'],
-    ['borgo', 'Il Borgo', 'The Hill Town', 'La sera della festa: la gente è scappata, le luci sono rimaste accese.', 'The night of the town fair: everyone fled, the lights stayed on.'],
-    ['corsa', 'Treno in corsa', 'Runaway Train', 'Due treni lanciati nella notte. Si combatte fra i vagoni e sui tetti.', 'Two trains racing through the night. You fight between the cars and on the roofs.']
-  ];
-  $('rullo').innerHTML = mappe.map(function (m) {
-    return '<figure id="m-' + m[0] + '"><img src="foto/' + m[0] + '-p.webp" srcset="foto/' + m[0] + '-p.webp 800w, foto/' + m[0] + '.webp 1600w" sizes="(max-width:900px) 150vw, min(92vw,1240px)" width="1600" height="900" loading="lazy" decoding="async" draggable="false" alt=""><figcaption><b><span lang="it">' + m[1] + '</span><span lang="en">' + m[2] + '</span></b><span lang="it">' + m[3] + '</span><span lang="en">' + m[4] + '</span></figcaption></figure>';
-  }).join(''); tutti('#rullo img').forEach(function (i) { var si = function () { i.classList.add('si'); }; if (i.complete) si(); else i.onload = i.onerror = si; });
-  $('scelta').innerHTML = P.armi.map(function (a, i) { return '<button data-a="' + i + '"><span lang="it">' + a[1] + '</span><span lang="en">' + a[2] + '</span></button>'; }).join('');
-  function scrivi(id, t, muovi) { var e = $(id); if (e.textContent === t) return; e.textContent = t; if (muovi) { e.classList.remove('cambia'); void e.offsetWidth; e.classList.add('cambia'); } }
+    ['pistol', 'P-9 Ferro', 'P-9 Iron', 'Pistola', 'Pistol', '50', '8', ["Dall'inizio", 'From the start'], 0],
+    ['smg', 'Vespa SMG', 'Wasp SMG', 'Mitraglietta', 'Submachine gun', '42', '30', muro(1000), 0],
+    ['double', 'Doppietta', 'Double Barrel', 'Fucile a canne mozze', 'Sawn-off shotgun', '105 × 9', '2', muro(1200), 0],
+    ['rifle', 'Falco M1', 'Falcon M1', 'Fucile semiautomatico', 'Semi-automatic rifle', '190', '8', muro(1400), 0],
+    ['shotgun', 'Pompa 12', 'Pump 12', 'Fucile a pompa', 'Pump shotgun', '70 × 8', '8', muro(1500), 0],
+    ['assault', 'Lince AR', 'Lynx AR', "Fucile d'assalto", 'Assault rifle', '98', '35', muro(1800), 0],
+    ['vipera', 'Vipera', 'Viper', 'Pistola automatica', 'Automatic pistol', '50', '26', CASSA, 1],
+    ['magnum', 'Toro .44', 'Bull .44', 'Revolver', 'Revolver', '320', '6', CASSA, 1],
+    ['riccio', 'Riccio', 'Hedgehog', 'Mitraglietta', 'Submachine gun', '60', '45', CASSA, 1],
+    ['ombra', 'Ombra', 'Shadow', 'Carabina silenziata', 'Silenced carbine', '130', '28', CASSA, 1],
+    ['lupo', 'Lupo', 'Wolf', 'Fucile a raffiche da tre', 'Three-round burst rifle', '140', '30', CASSA, 1],
+    ['falce', 'Falce 12', 'Scythe 12', 'Fucile a pallini automatico', 'Automatic shotgun', '54 × 8', '12', CASSA, 1],
+    ['lmg', 'Martello LMG', 'Hammer LMG', 'Mitragliatrice', 'Light machine gun', '85', '75', CASSA, 1],
+    ['sniper', 'Aquila', 'Eagle', 'Precisione con cannocchiale', 'Scoped sniper rifle', '800', '5', CASSA, 1],
+    ['orso', 'Orso .50', 'Grizzly .50', 'Fucile pesante, trapassa quattro zombie', 'Heavy rifle, goes through four zombies', '950', '8', CASSA, 1],
+    ['dardo', 'Dardo', 'Bolt', 'Balestra silenziosa, trapassa sei zombie', 'Silent crossbow, goes through six zombies', '2200', '1', CASSA, 1],
+    ['ray', 'Raggio Lunare', 'Moonbeam', 'Prototipo, danno ad area', 'Prototype, area damage', '500', '20', CASSA, 1],
+    ['tesla', 'Scintilla', 'Arc Spark', 'Prototipo, il fulmine salta fra sei zombie', 'Prototype, lightning chains across six zombies', '1400', '12', CASSA, 1],
+    ['basilisco', 'Il Basilisco', 'The Basilisk', 'Chi è davanti diventa pietra, poi va in pezzi', 'Turns whoever is in front to stone, then to rubble', '440', '22', tre('forte'), 2],
+    ['siero', 'Siero 9', 'Serum 9', 'Lo zombie colpito combatte per te, poi si scioglie', 'The zombie you hit fights for you, then melts', '700', '32', tre('sanatorio'), 2],
+    ['treno', "L'Ultimo Treno", 'The Last Train', 'Una locomotiva fantasma travolge tutto', 'A ghost locomotive runs everything over', '1600', '6', tre('stazione'), 2],
+    ['lume', 'Lume dei Morti', 'Lantern of the Dead', "Un'anima insegue gli zombie anche dietro gli angoli", 'A soul hunts zombies down, even around corners', '520', '40', tre('cimitero'), 2],
+    ['rocca', 'Spaccaroccia', 'Rockbreaker', 'Il pavimento si spacca e i cristalli infilzano', 'The floor splits open and crystals impale', '750', '16', tre('miniera'), 2],
+    ['soffione', 'Il Soffione', 'The Geyser', "Una bolla d'acqua li solleva e scoppia", 'A bubble of water lifts them up and bursts', '740', '26', tre('terme'), 2],
+    ['torpedine', 'Torpedine', 'Torpedo Ray', 'Arpione elettrico, passa fino a nove zombie', 'Electric harpoon, goes through up to nine zombies', '880', '13', tre('traghetto'), 2],
+    ['organetto', "L'Organetto", 'The Barrel Organ', 'Le note rimbalzano, gli zombie ballano e scoppiano', 'Notes bounce around, zombies dance and burst', '390', '80', tre('borgo'), 2],
+    ['tuono', 'Tuono', 'Thunder', 'Lanciagranate, colpi infiniti', 'Grenade launcher, endless ammo', '1700', '∞', POWER, 3],
+    ['grandine', 'Grandine', 'Hailstorm', 'Sei canne rotanti, colpi infiniti', 'Six rotating barrels, endless ammo', '110', '∞', POWER, 3],
+    ['gemelle', 'Gemelle di Ferro', 'Iron Twins', 'La P-9 potenziata: una per mano, un tasto per ognuna', 'The upgraded P-9: one in each hand, one button for each', '187', '12 + 12', ['Forgia, 5000 punti', 'Forge, 5000 points'], 3]
+  ].map(function (a) { return { id: a[0], n: [a[1], a[2]], t: [a[3], a[4]], d: a[5], c: a[6], w: a[7], g: a[8] }; }); P.armi[28].file = 'pistol'; P.armi[28].doppia = true;
+  var gruppi = [['Sui muri', 'On the walls'], ['Dalla cassa', 'From the crate'], ['Segrete', 'Secret'], ['Speciali', 'Special']], gruppo = -1;
+  $('gruppi').innerHTML = gruppi.map(function (g, i) { return '<button data-g="' + i + '">' + due(g[0], g[1]) + '</button>'; }).join('');
+  function faiGruppo(g) { if (g === gruppo) return; gruppo = g; var k = 0; $('scelta').innerHTML = P.armi.map(function (a, i) { return a.g !== g ? '' : '<button data-a="' + i + '" style="--i:' + k++ + '"><i style="background-position:' + -(i % 6) * 7 + 'rem ' + -Math.floor(i / 6) * 2.75 + 'rem"></i>' + due(a.n[0], a.n[1]) + '</button>'; }).join(''); $('scelta').scrollLeft = 0; tutti('#gruppi button').forEach(function (b, i) { b.setAttribute('aria-pressed', i === g); }); }
+  function scrivi(id, t, muovi, n) { var e = $(id); if (e.textContent === t) return; e.textContent = t; if (muovi) { e.classList.remove('cambia'); void e.offsetWidth; e.style.animationDelay = (n || 0) * 45 + 'ms'; e.classList.add('cambia'); } }
   P.scheda = function (muovi) {
-    var a = P.armi[P.arma], n = P.lingua === 'it' ? 0 : 1; scrivi('a-nome', a[1 + n], muovi); scrivi('a-tipo', a[3 + n], muovi); scrivi('a-danno', a[5], muovi); scrivi('a-colpi', a[6], muovi); scrivi('a-dove', a[7 + n], muovi);
-    tutti('#scelta button').forEach(function (b, i) { b.setAttribute('aria-pressed', i === P.arma); });
+    var a = P.armi[P.arma], n = P.lingua === 'it' ? 0 : 1; faiGruppo(a.g); scrivi('a-nome', a.n[n], muovi); scrivi('a-tipo', a.t[n], muovi, 1); scrivi('a-danno', a.d, muovi, 2); scrivi('a-colpi', a.c, muovi, 3); scrivi('a-dove', a.w[n], muovi, 4);
+    tutti('#scelta button').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.a === P.arma); });
   };
-  P.scegli = function (i, scelta) { P.arma = (i + P.armi.length) % P.armi.length; P.scheda(true); var b = $('scelta').children[P.arma], s = $('scelta'); s.scrollTo({ left: b.offsetLeft - (s.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' }); if (P.cambiata) P.cambiata(P.arma, scelta); };
+  P.scegli = function (i, scelta) { P.arma = (i + P.armi.length) % P.armi.length; P.scheda(true); var s = $('scelta'), b = s.querySelector('[aria-pressed=true]'); if (b) s.scrollTo({ left: b.offsetLeft - (s.clientWidth - b.offsetWidth) / 2, behavior: fermo ? 'auto' : 'smooth' }); if (P.cambiata) P.cambiata(P.arma, scelta); };
   $('scelta').onclick = function (e) { var b = e.target.closest('button'); if (b) P.scegli(+b.dataset.a, true); };
+  $('gruppi').onclick = function (e) { var b = e.target.closest('button'); if (b && +b.dataset.g !== gruppo) P.scegli(P.armi.findIndex(function (a) { return a.g === +b.dataset.g; }), true); };
+  $('palco').addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); P.scegli(P.arma + (e.key === 'ArrowRight' ? 1 : -1), true); } else if ((e.key === 'Enter' || e.key === ' ') && P.cambiata) { e.preventDefault(); P.cambiata(P.arma, true); } });
+
   function mostra() {
     var it = P.lingua === 'it'; document.documentElement.lang = P.lingua;
     tutti('#lingua button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === P.lingua); });
@@ -344,31 +472,36 @@ html.quieto{scroll-behavior:auto}.quieto *,.quieto *::before,.quieto *::after{an
       $('unreal').hidden = $('crediti-unreal').hidden = false; $('scarica-unreal').href = U.file; $('info-unreal').textContent = u.join(', ');
       h = /^[0-9a-f]{64}$/.test(U.sha256); $('impronta-unreal').hidden = !h; if (h) document.querySelector('#impronta-unreal code').textContent = U.sha256;
     }
-    P.scheda();
+    P.scheda(); parole();
   }
   $('lingua').onclick = function (e) { var l = e.target.dataset.l; if (l) { P.lingua = l; mostra(); } };
-  // senza questi due file la pagina funziona lo stesso: mancano solo numero, dimensione e impronta
+  // senza questi file la pagina funziona lo stesso: mancano solo numero, dimensione e impronta
   function leggi(f, fai) { if (window.fetch) fetch(f, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (x) { if (x) { fai(x); mostra(); } }).catch(function () {}); }
   leggi('versione.json', function (x) { if (/^\d+(\.\d+){0,2}$/.test(x.versione)) V = x.versione; });
   leggi('dati.json', function (x) { D = x; }); // se dati.json ha «versione», la pagina mostra quella: versione.json la legge anche il gioco, per avvisare
   leggi('versione-unreal.json', function (x) { if (/^\d+(\.\d+){0,2}$/.test(x.versione) && /^https:\/\/github\.com\/campaniaest\/the-last-night\/releases\/download\/[\w.-]+\/[\w.-]+\.zip$/.test(x.file)) U = x; });
+
+  /* le mappe: una striscia senza fine di foto grandi. «pos» e' il punto della striscia, una molla lo porta verso «meta'». La foto entra scorrendo dentro la sua cornice: si muovono solo transform */
+  var Q = $('quadro'), N = mappe.length, foto = [], posti = { 0: 0 }, pos = 0, vel = 0, meta = 0, gira = 0, ieri = 0, cambio = 0;
+  var giu = document.createDocumentFragment(); mappe.forEach(function (m, i) { var f = document.createElement('figure'), d = document.createElement('div'), im = new Image(); im.alt = ''; im.decoding = 'async'; im.draggable = false; im.width = 2400; im.height = 1350; im.sizes = '(max-aspect-ratio:16/9) 187vh, 105vw'; d.appendChild(im); f.appendChild(d); giu.appendChild(f); foto.push({ f: f, d: d, im: im }); }); Q.insertBefore(giu, Q.firstChild);
+  $('miniature').innerHTML = mappe.map(function (m, i) { return '<button data-m="' + i + '"><img src="foto/' + m[0] + '-p.webp" width="960" height="540" loading="lazy" decoding="async" draggable="false" alt="">' + due(m[1], m[2]) + '</button>'; }).join('');
+  function prendi(i) { var x = foto[i = (i % N + N) % N], n = 'foto/' + mappe[i][0]; if (x.si) return; x.si = true; x.im.srcset = n + '-p.webp 960w, ' + n + '.webp 2400w'; x.im.src = n + '-p.webp'; }
+  function posa() { var a = Math.floor(pos + 1e-4), v = {}; for (var s = a; s <= a + 1; s++) { var i = posti[s], d = s - pos; if (i === undefined || Math.abs(d) >= .9999) continue; v[i] = 1; foto[i].f.style.transform = 'translate3d(' + (d * 100).toFixed(3) + '%,0,0)'; foto[i].d.style.transform = 'translate3d(' + (-d * 58).toFixed(3) + '%,0,0) scale(' + (1 + Math.abs(d) * .06).toFixed(4) + ')'; foto[i].f.style.visibility = 'visible'; } for (var j = 0; j < N; j++) if (!v[j]) foto[j].f.style.visibility = 'hidden'; }
+  function passo(t) { var dt = Math.min(.05, (t - ieri) / 1000); ieri = t; if (!preso) { var w = 8.2, x = pos - meta, e = Math.exp(-w * dt), b = vel + w * x; pos = meta + (x + b * dt) * e; vel = (b - w * (x + b * dt)) * e; if (Math.abs(pos - meta) < .0004 && Math.abs(vel) < .002) { pos = meta; vel = 0; posa(); gira = 0; return; } } posa(); gira = requestAnimationFrame(passo); }
+  function parti() { if (!gira) { ieri = performance.now(); gira = requestAnimationFrame(passo); } }
+  function parole() { var i = posti[meta], m = mappe[i], n = P.lingua === 'it' ? 0 : 1, b = P.boss.filter(function (b) { return b.mappa === m[0]; })[0], a = P.armi.filter(function (a) { return a.g === 2 && a.w[0].indexOf(m[1] + ',') === 0; })[0]; $('q-nome').textContent = m[1 + n]; $('q-dice').textContent = m[3 + n]; $('q-boss').textContent = n ? b.en : b.it; $('q-boss').onclick = function () { var k = P.boss.indexOf(b); if (P.alBoss) P.alBoss(k); else $('b-' + b.id).scrollIntoView(); }; $('q-arma').parentNode.hidden = !a; if (a) { $('q-arma').textContent = a.n[n]; $('q-arma').onclick = function () { P.scegli(P.armi.indexOf(a), true); if (P.scorriA) P.scorriA(Math.round($('armi').getBoundingClientRect().top + scrollY)); else $('armi').scrollIntoView(); }; } $('q-zone').textContent = m[5]; tutti('#miniature button').forEach(function (x, j) { x.setAttribute('aria-pressed', j === i); }); P.mappa = m[0]; }
+  function racconta(v) { var d = $('didascalia'), k = $('miniature'), x = k.children[posti[meta]]; tutti('#miniature button').forEach(function (b, j) { b.setAttribute('aria-pressed', j === posti[meta]); }); k.scrollTo({ left: x.offsetLeft - (k.clientWidth - x.offsetWidth) / 2, behavior: fermo ? 'auto' : 'smooth' }); d.style.setProperty('--v', v); d.classList.add('via'); clearTimeout(cambio); cambio = setTimeout(function () { parole(); d.classList.add('entra2'); d.classList.remove('via'); void d.offsetWidth; d.classList.remove('entra2'); }, fermo ? 0 : 210); }
+  function vai(i, v) { i = (i % N + N) % N; if (posti[meta] === i) { parti(); return; } if (posti[meta - 1] === i && v !== 1) v = -1; else if (posti[meta + 1] === i && v !== -1) v = 1; else v = v || (i > posti[meta] ? 1 : -1); meta += v; posti[meta] = i; delete posti[meta + 2 * v]; prendi(i); prendi(i + 1); prendi(i - 1); racconta(v); if (fermo) { pos = meta; posa(); } else parti(); }
+  P.vaiMappa = vai; $('prima').onclick = function () { vai(posti[meta] - 1, -1); }; $('dopo').onclick = function () { vai(posti[meta] + 1, 1); };
+  $('miniature').onclick = function (e) { var b = e.target.closest('button'); if (b) vai(+b.dataset.m); };
+  Q.addEventListener('keydown', function (e) { if (e.target === Q && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); vai(posti[meta] + (e.key === 'ArrowRight' ? 1 : -1), e.key === 'ArrowRight' ? 1 : -1); } });
+  // si trascina con il mouse o con il dito, e lasciando finisce sulla foto giusta con la velocita' che aveva
+  var preso = null; Q.addEventListener('pointerdown', function (e) { if (e.button || e.target.closest('button,#miniature')) return; preso = null; Q.g = { x: e.clientX, y: e.clientY, p: pos, ox: e.clientX, t: e.timeStamp, id: e.pointerId }; });
+  Q.addEventListener('pointermove', function (e) { var g = Q.g; if (!g) return; var d = e.clientX - g.x; if (!preso) { if (Math.abs(d) < 7) return; if (Math.abs(e.clientY - g.y) > Math.abs(d)) { Q.g = null; return; } preso = g; g.p = pos; g.x = e.clientX; d = 0; meta = Math.round(pos); if (posti[meta] === undefined) meta = Math.floor(pos); posti[meta + 1] = (posti[meta] + 1) % N; posti[meta - 1] = (posti[meta] + N - 1) % N; prendi(posti[meta + 1]); prendi(posti[meta - 1]); try { Q.setPointerCapture(g.id); } catch (x) {} Q.classList.add('preso'); } var dt = Math.max(4, e.timeStamp - g.t), n = Math.max(meta - .98, Math.min(meta + .98, g.p - d / Q.clientWidth)); vel = vel * .5 + (g.ox - e.clientX) / Q.clientWidth / (dt / 1000) * .5; g.ox = e.clientX; g.t = e.timeStamp; pos = n; parti(); });
+  function molla(e) { var g = Q.g; Q.g = null; if (!preso) return; preso = null; Q.classList.remove('preso'); if (e.timeStamp - g.t > 90) vel = 0; vel = Math.max(-6, Math.min(6, vel)); var d = pos - meta, v = Math.abs(vel) > .5 ? Math.sign(vel) : Math.abs(d) > .32 ? Math.sign(d) : 0; if (v && v * d > -.05) { meta += v; prendi(posti[meta] + v); racconta(v); } parti(); } Q.addEventListener('pointerup', molla); Q.addEventListener('pointercancel', molla);
+  posa(); if (window.IntersectionObserver) { var vicino = new IntersectionObserver(function (v) { if (v[0].isIntersecting) { prendi(0); prendi(1); prendi(N - 1); vicino.disconnect(); } }, { rootMargin: '150% 0px' }); vicino.observe(Q); } else prendi(0);
   mostra();
-  // le mappe: frecce, tasti, e la foto che scorre un po' dentro la cornice
-  var R = $('rullo'), F = [].slice.call(R.children), fermo = document.documentElement.classList.contains('quieto'), atteso = false;
-  function centro() { var c = R.scrollLeft + R.clientWidth / 2, k = 0, m = 1e9; F.forEach(function (f, i) { var d = Math.abs(f.offsetLeft + f.offsetWidth / 2 - c); if (d < m) { m = d; k = i; } }); return k; }
-  function vai(i) { var f = F[Math.max(0, Math.min(F.length - 1, i))]; R.scrollTo({ left: f.offsetLeft - (R.clientWidth - f.offsetWidth) / 2, behavior: fermo ? 'auto' : 'smooth' }); }
-  function spinta() {
-    atteso = false; var c = R.scrollLeft + R.clientWidth / 2, k = centro(); P.mappa = mappe[k][0]; $('prima').disabled = k === 0; $('dopo').disabled = k === F.length - 1; if (fermo) return;
-    F.forEach(function (f) { var d = (f.offsetLeft + f.offsetWidth / 2 - c) / R.clientWidth; if (Math.abs(d) > 1.6) return; var e = Math.sign(d) * Math.max(0, Math.abs(d) - .2); f.firstChild.style.transform = 'translate3d(' + (-d * 6).toFixed(2) + '%,0,0)'; f.lastChild.style.transform = 'translate3d(' + (e * 110).toFixed(1) + 'px,0,0)'; f.lastChild.style.opacity = Math.max(0, 1 - Math.abs(e) * 2.6).toFixed(3); });
-  }
-  R.addEventListener('scroll', function () { if (!atteso) { atteso = true; requestAnimationFrame(spinta); } }, { passive: true }); addEventListener('resize', spinta);
-  $('prima').onclick = function () { vai(centro() - 1); }; $('dopo').onclick = function () { vai(centro() + 1); };
-  R.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); vai(centro() + (e.key === 'ArrowRight' ? 1 : -1)); } });
-  // con il mouse si trascina, e alla fine si ferma sulla foto piu' vicina
-  var g = null; R.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse' && !e.button) g = { x: e.clientX, s: R.scrollLeft, ox: e.clientX, v: 0, m: 0 }; });
-  R.addEventListener('pointermove', function (e) { if (!g) return; var d = e.clientX - g.x; if (!g.m) { if (Math.abs(d) < 5) return; g.m = 1; clearTimeout(R.posa); R.setPointerCapture(e.pointerId); R.classList.add('preso'); } g.v = g.v * .6 + (e.clientX - g.ox) * .4; g.ox = e.clientX; R.scrollLeft = g.s - d; });
-  function lascia() { if (g && g.m) { var k = centro(), i = Math.abs(g.v) > 4 && Math.abs(F[k].offsetLeft + F[k].offsetWidth / 2 - R.scrollLeft - R.clientWidth / 2) < F[k].offsetWidth * .5 ? k - Math.sign(g.v) : k; vai(i); R.posa = setTimeout(function () { R.classList.remove('preso'); }, 700); } g = null; } R.addEventListener('pointerup', lascia); R.addEventListener('pointercancel', lascia);
-  spinta();
+
   // barra in alto e cose che entrano
   function barra() { $('barra').classList.toggle('piena', scrollY > innerHeight * .8); } addEventListener('scroll', barra, { passive: true }); barra();
   if (window.IntersectionObserver) {
@@ -376,7 +509,7 @@ html.quieto{scroll-behavior:auto}.quieto *,.quieto *::before,.quieto *::after{an
     var n = new IntersectionObserver(function (v) { v.forEach(function (x) { var a = document.querySelector('#barra nav a[data-s="' + x.target.id + '"]'); if (x.isIntersecting) tutti('#barra nav a').forEach(function (b) { b.classList.remove('qui'); }); if (a) a.classList.toggle('qui', x.isIntersecting); }); }, { rootMargin: '-50% 0px -49% 0px' }); tutti('main>section').forEach(function (s) { n.observe(s); });
   } else tutti('.entra').forEach(function (e) { e.classList.add('vista'); });
   // se la scena 3D non arriva in tempo si vede il logo fermo
-  P.rinuncia = function () { document.documentElement.classList.remove('attesa', 'tre', 'salto'); }; P.scade = setTimeout(P.rinuncia, 15000);
+  P.rinuncia = function () { document.documentElement.classList.remove('attesa', 'tre', 'salto'); P.alBoss = P.scorriA = null; tutti('.momento').forEach(function (m) { m.inert = false; }); }; P.scade = setTimeout(P.rinuncia, 15000);
 })();
 </script>
 <script src="pagina.js" defer onerror="PAGINA.rinuncia()"></script>
