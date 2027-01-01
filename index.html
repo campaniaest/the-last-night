@@ -86,9 +86,12 @@ html:not(.tre) #suono{display:none}
 #inizio h1{position:absolute;left:50%;top:41%;width:min(88vw,73.75rem,150vh);transform:translate(-50%,-50%);line-height:0;transition:opacity .4s}
 #inizio h1 img{width:100%;height:auto}
 .attesa #inizio h1,.tre #inizio h1{opacity:0}
-#invito{display:grid;justify-items:center;gap:1.375rem;max-width:47.5rem;will-change:transform,opacity}
+#invito{display:grid;justify-items:center;gap:1.375rem;max-width:72rem;will-change:transform,opacity}
 #invito>p{font-size:clamp(1.125rem,1.55vw,1.4375rem);line-height:1.45;font-weight:300;max-width:38em;text-shadow:0 2px 1.125rem #000,0 0 4px #000}
 .scarica{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1rem 1.625rem;text-align:left}
+#scelte{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1.125rem 2.5rem}
+.btn.vuoto{font-size:1.25rem;font-weight:500;padding:.9375rem 1.5rem;background:rgba(8,8,14,.66);box-shadow:inset 0 0 0 2px rgba(214,20,20,.75)}.btn.vuoto:hover{background:rgba(70,8,12,.8);box-shadow:inset 0 0 0 2px #e5222c,0 .875rem 2.75rem rgba(214,20,20,.38)}.btn.vuoto:active{box-shadow:inset 0 0 0 2px #e5222c}
+#num-su-normale{color:var(--gold);font-size:1.125rem;font-weight:500;line-height:1.3}#info-su-normale{font-size:1rem;opacity:.78;line-height:1.35}#normale .scarica{justify-content:flex-start;margin-top:.375rem}
 .num[hidden]{display:block!important;visibility:hidden}.num:empty::before{content:"\00a0"}.num{color:var(--gold);font-size:1.3125rem;font-weight:500;line-height:1.3}
 .info{font-size:1rem;opacity:.78;line-height:1.35}
 .js #invito>*{animation:sale 1.1s var(--esci) both .25s}.js #invito>:nth-child(2){animation-delay:.4s}
@@ -198,7 +201,7 @@ html:not(.tre) #armi{min-height:0;grid-template-rows:none}html:not(.tre) #palco{
 .avviso{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:.875rem 2.5rem;background:rgba(9,8,13,.88);border-radius:.875rem;padding:1.75rem 1.625rem}
 .avviso div{display:grid;gap:.75rem;font-weight:300;max-width:62ch}
 .avviso h3{color:var(--gold)}
-#impronta{font-size:1rem;margin-top:4px}#crediti{font-size:.875rem;opacity:.5;margin-top:-.625rem}#crediti p{font-size:.875rem}summary{cursor:pointer;width:fit-content;padding:.5rem 0}
+#impronta,#impronta-normale{font-size:1rem;margin-top:4px}#crediti{font-size:.875rem;opacity:.5;margin-top:-.625rem}#crediti p{font-size:.875rem}summary{cursor:pointer;width:fit-content;padding:.5rem 0}
 code{display:block;margin:4px 0 0;font:.875rem/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 footer{margin-top:auto;padding:88vh 0 2.375rem;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:1.125rem 2.5rem;font-weight:300;font-size:1rem;text-shadow:0 1px .625rem #000}
 footer>a:last-child{justify-self:end;text-decoration-thickness:1px;text-underline-offset:4px;padding:.625rem 0}footer>span{padding:.625rem 0}
@@ -223,7 +226,7 @@ html:not(.tre):not(.attesa) #inizio{height:100vh;height:100svh}html:not(.tre) bo
 @media(max-width:560px){
   body{font-size:1.0625rem}.btn{width:100%;padding-inline:.875rem}#presto{width:auto}
   footer{grid-template-columns:1fr 1fr}footer .btn{grid-column:1/-1;grid-row:1}
-  .scarica{width:100%;text-align:center;flex-direction:column;gap:.875rem}#inizio h1{top:36%}#installa .testa .scarica{align-items:stretch}
+  .scarica{width:100%;text-align:center;flex-direction:column;gap:.875rem}#invito{gap:1rem}#scelte{width:100%;gap:.875rem}#scelte .scarica{gap:.625rem}#scelte p{display:inline;font-size:1rem}#scelte p+p::before{content:" "}#scelte .num[hidden]{display:inline!important}#inizio h1{top:36%}#installa .testa .scarica{align-items:stretch}
   #armi{padding-top:5.25rem}#armi header{gap:.375rem}#armi header p{font-size:1rem;line-height:1.4}#gruppi{gap:0 1.125rem}#gruppi button{font-size:1rem}
   .chi li{grid-template-columns:minmax(0,1fr)}
 }
@@ -234,6 +237,7 @@ html:not(.tre):not(.attesa) #inizio{height:100vh;height:100svh}html:not(.tre) bo
 .frecce button{width:3.25rem;height:3.25rem;border-radius:50%;border:1px solid rgba(239,230,210,.3);background:rgba(6,6,10,.5);display:grid;place-items:center;transition:background .25s,transform .3s var(--esci)}
 .frecce button:hover{background:var(--red);transform:scale(1.07)}
 .frecce svg{width:1.375rem;height:1.375rem}
+@media(max-width:560px) and (max-height:740px){#su-normale>div{display:none}#invito{gap:.75rem}#invito>p{font-size:1rem;line-height:1.35}#scelte{gap:.75rem}}
 </style>
 </head>
 <body>
@@ -257,9 +261,15 @@ html:not(.tre):not(.attesa) #inizio{height:100vh;height:100svh}html:not(.tre) bo
       <h1><img src="logo.webp" width="1600" height="268" alt="The Last Night"></h1>
       <div id="invito">
         <p><span lang="it">Sparatutto in prima persona a ondate di zombie per PC. Nove mappe, un boss ogni 10 round, ventotto armi. Da solo o in quattro: ripara le finestre e resisti il più a lungo possibile.</span><span lang="en">A first-person zombie wave shooter for PC. Nine maps, a boss every 10 rounds, twenty-eight weapons. Alone or in a team of four: board up the windows and hold out as long as you can.</span></p>
-        <div class="scarica">
-          <a class="btn" id="scarica" data-scarica href="https://github.com/campaniaest/the-last-night/releases/download/unreal-v2.49.1/TheLastNight-Unreal.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="giu" d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 21h16"/></svg><span lang="it">Scarica per Windows</span><span lang="en">Download for Windows</span></a>
-          <div><p class="num" hidden></p><p class="info">TheLastNight-Unreal.zip</p></div>
+        <div id="scelte">
+          <div class="scarica">
+            <a class="btn" id="scarica" data-scarica href="https://github.com/campaniaest/the-last-night/releases/download/unreal-v2.49.1/TheLastNight-Unreal.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="giu" d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 21h16"/></svg><span lang="it">Scarica per Windows</span><span lang="en">Download for Windows</span></a>
+            <div><p class="num" hidden></p><p class="info">TheLastNight-Unreal.zip</p></div>
+          </div>
+          <div class="scarica" id="su-normale">
+            <a class="btn vuoto" data-normale href="https://github.com/campaniaest/the-last-night/releases/latest/download/TheLastNight.exe" download><span lang="it">Scarica la versione normale</span><span lang="en">Download the regular version</span></a>
+            <div><p id="num-su-normale"></p><p id="info-su-normale">TheLastNight.exe</p></div>
+          </div>
         </div>
       </div>
       <div id="carica" aria-hidden="true"><i></i></div>
@@ -355,6 +365,18 @@ html:not(.tre):not(.attesa) #inizio{height:100vh;height:100svh}html:not(.tre) bo
           <p lang="en">If you've played before, your level, scrap and settings are there the first time you open it.</p>
         </div>
       </div>
+      <!-- il gioco normale, accanto alla versione Unreal: numero, peso e impronta vengono da versione.json e dati.json, che scrive pubblica.py -->
+      <div class="avviso entra" id="normale">
+        <h3><span lang="it">Versione normale</span><span lang="en">Regular version</span></h3>
+        <div>
+          <p lang="it">Il gioco di sempre, in un file solo: <b>TheLastNight.exe</b>, senza niente da estrarre. Scegli questa per aggiornare il gioco normale che hai già, o se la tua scheda video è troppo vecchia per la versione Unreal.</p>
+          <p lang="en">The original game in a single file: <b>TheLastNight.exe</b>, nothing to extract. Pick this one to update the regular game you already have, or if your graphics card is too old for the Unreal version.</p>
+          <p lang="it">Chiudi il gioco vecchio prima di aprire quello nuovo: record, livello e impostazioni restano. Giochi anche con chi ha la versione Unreal.</p>
+          <p lang="en">Close the old game before you open the new one: your records, level and settings stay. You can play with friends who have the Unreal version.</p>
+          <div class="scarica"><a class="btn vuoto" data-normale href="https://github.com/campaniaest/the-last-night/releases/latest/download/TheLastNight.exe" download><span lang="it">Scarica la versione normale</span><span lang="en">Download the regular version</span></a><p id="info-normale">TheLastNight.exe</p></div>
+          <details id="impronta-normale" hidden><summary><span lang="it">Impronta SHA-256 del file</span><span lang="en">SHA-256 of the file</span></summary><code></code></details>
+        </div>
+      </div>
       <div class="avviso entra">
         <h3><span lang="it">Se Windows ti avvisa</span><span lang="en">If Windows warns you</span></h3>
         <div>
@@ -362,7 +384,7 @@ html:not(.tre):not(.attesa) #inizio{height:100vh;height:100svh}html:not(.tre) bo
           <p lang="en">The game has no digital signature, so you may see “Windows protected your PC”. It means Windows doesn't know the file yet, not that it found a virus.</p>
           <p lang="it">Se invece l'antivirus dice di aver trovato un virus, non aprire il file e avvisa chi ti ha dato il gioco.</p>
           <p lang="en">If your antivirus says it found a virus, don't open the file, and tell whoever gave you the game.</p>
-          <details id="impronta" hidden><summary><span lang="it">Impronta SHA-256 del file</span><span lang="en">SHA-256 of the file</span></summary><code></code></details>
+          <details id="impronta" hidden><summary><span lang="it">Impronta SHA-256 dello zip Unreal</span><span lang="en">SHA-256 of the Unreal zip</span></summary><code></code></details>
           <details id="crediti"><summary><span lang="it">Crediti</span><span lang="en">Credits</span></summary><p><span lang="it">Pioggia: «<a href="https://freesound.org/people/alex36917/sounds/524605/" target="_blank" rel="noopener">rain ambience</a>» di alex36917, <a href="https://creativecommons.org/licenses/by/4.0/deed.it" target="_blank" rel="noopener">CC BY 4.0</a>, tagliata e adattata.</span><span lang="en">Rain: “<a href="https://freesound.org/people/alex36917/sounds/524605/" target="_blank" rel="noopener">rain ambience</a>” by alex36917, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, trimmed and adapted.</span></p><p>The Last Night uses Unreal® Engine. Unreal® is a trademark or registered trademark of Epic Games, Inc. in the United States of America and elsewhere. Unreal® Engine, Copyright 1998 – 2026, Epic Games, Inc. All rights reserved.</p></details>
         </div>
       </div>
@@ -373,7 +395,7 @@ html:not(.tre):not(.attesa) #inizio{height:100vh;height:100svh}html:not(.tre) bo
 <script>
 /* lingua, dati e testi: funziona anche se la scena 3D non parte */
 (function () {
-  var $ = function (i) { return document.getElementById(i); }, tutti = function (s) { return [].slice.call(document.querySelectorAll(s)); }, U = null, q = /[?&]l=(it|en)\b/.exec(location.search), fermo = document.documentElement.classList.contains('quieto');
+  var $ = function (i) { return document.getElementById(i); }, tutti = function (s) { return [].slice.call(document.querySelectorAll(s)); }, V = null, D = {}, U = null, q = /[?&]l=(it|en)\b/.exec(location.search), fermo = document.documentElement.classList.contains('quieto');
   var P = window.PAGINA = { lingua: q ? q[1] : /^it\b/i.test(navigator.language || '') ? 'it' : 'en', arma: 0, bossDa: .42, bossPasso: .62 }; // bossDa, bossPasso: a quante schermate comincia il primo boss, e quanto dura ognuno. L'altezza di #boss nel foglio di stile dipende da questi
   var due = function (it, en) { return '<span lang="it">' + it + '</span><span lang="en">' + en + '</span>'; };
   // le mappe: nome interno, nomi, descrizione, zone. Dalla Scheda del gioco
@@ -455,17 +477,23 @@ html:not(.tre):not(.attesa) #inizio{height:100vh;height:100svh}html:not(.tre) bo
   function mostra() {
     var it = P.lingua === 'it'; document.documentElement.lang = P.lingua;
     tutti('#lingua button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === P.lingua); });
-    tutti('.num').forEach(function (e) { e.hidden = !U; e.textContent = U ? (it ? 'Versione ' : 'Version ') + U.versione : ''; });
+    tutti('.num').forEach(function (e) { e.hidden = !U; e.textContent = U ? (it ? 'Versione Unreal ' : 'Unreal version ') + U.versione : ''; });
     var p = []; if (U && U.dimensione > 0) p.push((U.dimensione / 1e9).toLocaleString(P.lingua, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' GB');
     if (U && /^\d{4}-\d\d-\d\d$/.test(U.data)) p.push(new Date(U.data + 'T12:00:00').toLocaleDateString(it ? 'it-IT' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }));
     tutti('.info').forEach(function (e) { e.textContent = p.length ? p.join(', ') : 'TheLastNight-Unreal.zip'; });
     var h = U && /^[0-9a-f]{64}$/.test(U.sha256); $('impronta').hidden = !h; if (h) document.querySelector('#impronta code').textContent = U.sha256;
     if (U) tutti('[data-scarica]').forEach(function (a) { a.href = U.file; });
+    var v = /^\d+(\.\d+){0,2}$/.test(D.versione) ? D.versione : V, n = v ? (it ? 'Versione normale ' : 'Regular version ') + v : '', mb = D.dimensione > 0 ? (D.dimensione / 1e6).toLocaleString(P.lingua, { maximumFractionDigits: 0 }) + ' MB' : '';
+    $('num-su-normale').textContent = n; $('info-su-normale').textContent = mb ? mb + (it ? ', un file solo' : ', a single file') : 'TheLastNight.exe'; $('info-normale').textContent = [n, mb].filter(Boolean).join(', ') || 'TheLastNight.exe';
+    h = /^[0-9a-f]{64}$/.test(D.sha256); $('impronta-normale').hidden = !h; if (h) document.querySelector('#impronta-normale code').textContent = D.sha256;
+    if (/^https:\/\/github\.com\/campaniaest\/the-last-night\/releases\/download\/[\w.-]+\/TheLastNight\.exe$/.test(D.exe)) tutti('[data-normale]').forEach(function (a) { a.href = D.exe; });
     P.scheda(); parole();
   }
   $('lingua').onclick = function (e) { var l = e.target.dataset.l; if (l) { P.lingua = l; mostra(); } };
-  // dal 1/1/2027 la pagina offre solo la versione Unreal (lo ha chiesto Christian). Senza questo file funziona lo stesso: mancano numero, dimensione e impronta, e i pulsanti portano alla 2.49.1
+  // dal 1/1/2027 i pulsanti rossi portano alla versione Unreal (lo ha chiesto Christian) e accanto c'e' il gioco normale (lo ha chiesto Marco). Senza questi file funziona lo stesso: mancano numeri, dimensioni e impronte, e i pulsanti portano alla Unreal 2.49.1 e all'ultima Release del gioco normale
   function leggi(f, fai) { if (window.fetch) fetch(f, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (x) { if (x) { fai(x); mostra(); } }).catch(function () {}); }
+  leggi('versione.json', function (x) { if (/^\d+(\.\d+){0,2}$/.test(x.versione)) V = x.versione; });
+  leggi('dati.json', function (x) { D = x; }); // se dati.json ha «versione», la pagina mostra quella: versione.json la legge anche il gioco, per avvisare
   leggi('versione-unreal.json', function (x) { if (/^\d+(\.\d+){0,2}$/.test(x.versione) && /^https:\/\/github\.com\/campaniaest\/the-last-night\/releases\/download\/[\w.-]+\/[\w.-]+\.zip$/.test(x.file)) U = x; });
 
   /* le mappe: una striscia senza fine di foto grandi. «pos» e' il punto della striscia, una molla lo porta verso «meta'». La foto entra scorrendo dentro la sua cornice: si muovono solo transform */
